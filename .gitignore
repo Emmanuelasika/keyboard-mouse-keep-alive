@@ -7,3 +7,6 @@ obj/
 *.pdb
 .env*
 .dev.vars*
+
+/windows/*.exe
+/windows/*.png
