@@ -16,7 +16,7 @@ permissions:
   contents: read
 jobs:
   mac:
-    runs-on: ${{ inputs.runner || 'macos-26' }}
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
@@ -30,5 +30,6 @@ jobs:
             mac/dist/WakePair.dmg
             mac/dist/WakePair-macOS.png
           if-no-files-found: error
+
 
 

@@ -19,7 +19,7 @@ iconutil -c icns "$icons" -o "$app/Contents/Resources/WakePair.icns"
 
 sdk=$(xcrun --sdk macosx --show-sdk-path)
 for arch in arm64 x86_64; do
-    xcrun swiftc -swift-version 5 -sdk "$sdk" -target "$arch-apple-macosx13.0" -O \
+    xcrun swiftc -parse-as-library -whole-module-optimization -swift-version 5 -sdk "$sdk" -target "$arch-apple-macosx13.0" -O \
         main.swift Dashboard.swift Session.swift Timers.swift Radio.swift \
         -o "$stage/WakePair-$arch"
 done
@@ -35,3 +35,4 @@ ln -s /Applications "$stage/volume/Applications"
 hdiutil create -quiet -ov -format UDZO -volname WakePair -srcfolder "$stage/volume" dist/WakePair.dmg
 hdiutil verify dist/WakePair.dmg
 ditto "$app" dist/WakePair.app
+

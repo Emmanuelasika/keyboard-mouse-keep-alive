@@ -70,16 +70,20 @@ final class Delegate: NSObject, NSApplicationDelegate {
     window.orderOut(nil)
 }
 
-if CommandLine.arguments.contains("--test") {
-    testTimers()
-} else {
-    let application = NSApplication.shared
-    application.setActivationPolicy(.accessory)
-    if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "--screenshot" {
-        try render(CommandLine.arguments[2])
-    } else {
-        let delegate = Delegate()
-        application.delegate = delegate
-        withExtendedLifetime(delegate) { application.run() }
+@main struct WakePairApp {
+    @MainActor static func main() throws {
+        if CommandLine.arguments.contains("--test") {
+            testTimers()
+        } else {
+            let application = NSApplication.shared
+            application.setActivationPolicy(.accessory)
+            if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "--screenshot" {
+                try render(CommandLine.arguments[2])
+            } else {
+                let delegate = Delegate()
+                application.delegate = delegate
+                withExtendedLifetime(delegate) { application.run() }
+            }
+        }
     }
 }
