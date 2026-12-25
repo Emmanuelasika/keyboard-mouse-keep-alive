@@ -173,7 +173,7 @@ Receiver names refer to specific product families. Check the linked manufacturer
 
 ## Report a result
 
-Open a [GitHub issue](https://github.com/Emmanuelasika/WakePair/issues/new) with this information. Leave out serial numbers, Bluetooth addresses, computer names and personal screenshots.
+Open a [GitHub issue](https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/issues/new) with this information. Leave out serial numbers, Bluetooth addresses, computer names and personal screenshots.
 
 - Brand, model and hardware revision if known
 - Operating system and WakePair version

@@ -23,10 +23,18 @@
   const chapters = [...document.querySelectorAll('.chapters article')];
   const clamp = value => Math.max(0, Math.min(1, value));
   const parts = [
-    ['Keyboard', '05:00:00', '#keys', '#008861'],
-    ['Mouse', '00:20:00', '#pointer', '#007982'],
-    ['Timers idle', '00:00:00', '#rest', '#52716b']
+    ['Keyboard', '05:00:00', '#keys', '#2e2f34'],
+    ['Mouse', '00:20:00', '#pointer', '#414249'],
+    ['Timers idle', '00:00:00', '#rest', '#5b5c62']
   ];
+  for (const surface of document.querySelectorAll('.pill, .nav-cta')) {
+    surface.addEventListener('pointermove', event => {
+      if (reduced.matches || event.pointerType !== 'mouse') return;
+      const box = surface.getBoundingClientRect();
+      surface.style.setProperty('--x', (event.clientX - box.left) + 'px');
+      surface.style.setProperty('--y', (event.clientY - box.top) + 'px');
+    });
+  }
   let current = -1;
   let queued = false;
   function paint() {

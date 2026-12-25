@@ -1,11 +1,27 @@
 ﻿<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="{DynamicResource Base}" TextElement.Foreground="{DynamicResource Ink}" TextElement.FontFamily="Segoe UI" TextElement.FontSize="14" TextOptions.TextFormattingMode="Ideal" UseLayoutRounding="True" Padding="23,20,23,16" Width="522">
 <Border.Resources>
+  <LinearGradientBrush x:Key="Chrome" StartPoint="0,0" EndPoint=".75,1">
+    <GradientStop Color="#FFFFFF" Offset="0"/>
+    <GradientStop Color="#DFE1E5" Offset=".34"/>
+    <GradientStop Color="#BFC2C9" Offset=".65"/>
+    <GradientStop Color="#E8E9EB" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Rim" StartPoint="0,0" EndPoint=".2,1">
+    <GradientStop Color="White" Offset="0"/>
+    <GradientStop Color="#BFC2C7" Offset=".5"/>
+    <GradientStop Color="#8F9199" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ThumbMetal" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#FFFFFF" Offset="0"/>
+    <GradientStop Color="#F6F6F7" Offset=".6"/>
+    <GradientStop Color="#DDDEE3" Offset="1"/>
+  </LinearGradientBrush>
   <Style TargetType="Button">
     <Setter Property="Background" Value="{DynamicResource Soft}"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/>
     <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Padding" Value="15,6"/><Setter Property="MinHeight" Value="33"/>
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-      <Border Name="Surface" CornerRadius="16" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" RenderTransformOrigin=".5,.5"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      <Border Name="Surface" CornerRadius="18" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{DynamicResource Edge}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" RenderTransformOrigin=".5,.5"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
       <ControlTemplate.Triggers>
         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".83"/></Trigger>
         <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="0.96" ScaleY="0.96"/></Setter.Value></Setter></Trigger>
@@ -18,36 +34,37 @@
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
       <Grid MinHeight="34" Background="Transparent">
         <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left"/>
-        <Border x:Name="Switch" Background="{DynamicResource Faint}" Width="42" Height="25" HorizontalAlignment="Right" CornerRadius="13" Padding="2"><Ellipse Name="Thumb" Height="21" Width="21" Fill="White" HorizontalAlignment="Left"/></Border>
+        <Border x:Name="Switch" Background="{DynamicResource Faint}" Width="42" Height="25" HorizontalAlignment="Right" CornerRadius="13" Padding="2"><Ellipse Name="Thumb" Height="21" Width="21" Fill="{StaticResource ThumbMetal}" HorizontalAlignment="Left"><Ellipse.Effect><DropShadowEffect BlurRadius="4" ShadowDepth="1" Direction="270" Opacity=".3"/></Ellipse.Effect></Ellipse></Border>
       </Grid>
       <ControlTemplate.Triggers>
-        <Trigger Property="IsChecked" Value="True"><Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/><Setter TargetName="Switch" Property="Background" Value="#009981"/></Trigger>
+        <Trigger Property="IsChecked" Value="True"><Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/><Setter TargetName="Switch" Property="Background" Value="#191B21"/></Trigger>
         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Switch" Property="Opacity" Value=".85"/></Trigger>
       </ControlTemplate.Triggers>
     </ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style x:Key="Small" TargetType="TextBlock"><Setter Property="FontSize" Value="13"/><Setter Property="Foreground" Value="{DynamicResource Dim}"/></Style>
   <Style x:Key="Group" TargetType="Border">
-    <Setter Property="CornerRadius" Value="19"/><Setter Property="Padding" Value="18,15"/>
+    <Setter Property="CornerRadius" Value="23"/><Setter Property="Padding" Value="18,15"/>
     <Setter Property="Background" Value="{DynamicResource Card}"/><Setter Property="Margin" Value="0,0,0,13"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Edge}"/><Setter Property="BorderThickness" Value="1"/>
   </Style>
   <DataTemplate x:Key="Device">
     <Border Style="{StaticResource Group}">
       <StackPanel>
         <Grid>
           <StackPanel Orientation="Horizontal">
-            <Border CornerRadius="12" Width="43" Height="43" Name="Tile">
-              <Viewbox Margin="8"><Path x:Name="Glyph" Fill="White" Stretch="Uniform"/></Viewbox>
+            <Border CornerRadius="12" Width="43" Height="43" Name="Tile" Background="{StaticResource Chrome}" BorderBrush="{StaticResource Rim}" BorderThickness="1">
+              <Border.Effect><DropShadowEffect Color="#0C0C14" BlurRadius="5" Direction="270" ShadowDepth="2" Opacity=".16"/></Border.Effect>
+              <Viewbox Margin="8"><Path x:Name="Glyph" Fill="#23252B" Stretch="Uniform"/></Viewbox>
             </Border>
             <StackPanel Margin="12,0,0,0">
               <TextBlock Name="Title" FontSize="17" FontWeight="SemiBold"/>
-              <Button Name="Source" Padding="0" MinHeight="20" MaxWidth="265" HorizontalAlignment="Left" Background="Transparent" FontWeight="Normal" Foreground="{DynamicResource Dim}" FontSize="13">
+              <Button Name="Source" Padding="0" MinHeight="20" MaxWidth="265" HorizontalAlignment="Left" BorderThickness="0" Background="Transparent" FontWeight="Normal" Foreground="{DynamicResource Dim}" FontSize="13">
                 <StackPanel Orientation="Horizontal"><TextBlock Name="DeviceName" TextTrimming="CharacterEllipsis" MaxWidth="236"/><Path Stroke="{DynamicResource Dim}" StrokeThickness="1.5" Data="M0,0 L4,4 L8,0" VerticalAlignment="Center" Margin="6,3,2,0"/></StackPanel>
               </Button>
             </StackPanel>
           </StackPanel>
-          <Button Name="Start" Width="81" Height="35" Foreground="White" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+          <Button Name="Start" BorderThickness="1" Width="82" Height="36" Foreground="White" HorizontalAlignment="Right" VerticalAlignment="Center"/>
         </Grid>
         <Border Height="1" Background="{DynamicResource Line}" Margin="0,13,0,12"/>
         <Grid>
@@ -70,10 +87,10 @@
         <TextBlock Text="Keyboard &amp; Mouse Keep Alive" Style="{StaticResource Small}"/>
       </StackPanel>
     </StackPanel>
-    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+    <Border Background="{DynamicResource Soft}" BorderBrush="{DynamicResource Edge}" BorderThickness="1" CornerRadius="16" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="12,5"><StackPanel Orientation="Horizontal">
       <Ellipse Name="Dot" Width="8" Height="8" Margin="0,1,7,0"/>
-      <TextBlock Name="Power" FontSize="14" FontWeight="SemiBold"/>
-    </StackPanel>
+      <TextBlock Name="Power" FontSize="13" FontWeight="SemiBold"/>
+    </StackPanel></Border>
   </Grid>
   <StackPanel Name="Cards"/>
   <Border Style="{StaticResource Group}" Padding="18,10,18,8" Margin="0,0,0,10">
@@ -85,12 +102,12 @@
     </StackPanel>
   </Border>
   <Grid>
-    <Button Name="Help" Content="How it works" Foreground="{DynamicResource Link}" Background="Transparent" Padding="4" HorizontalAlignment="Left"/>
+    <Button Name="Help" Content="How it works" Foreground="{DynamicResource Link}" BorderThickness="0" Background="Transparent" Padding="4" HorizontalAlignment="Left"/>
     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-      <Button Name="Theme" Background="Transparent" ToolTip="Switch appearance" AutomationProperties.Name="Toggle light and dark appearance" Padding="9,7" Margin="0,0,8,0">
+      <Button Name="Theme" BorderThickness="0" Background="Transparent" ToolTip="Switch appearance" AutomationProperties.Name="Toggle light and dark appearance" Padding="9,7" Margin="0,0,8,0">
         <Path Data="M 9,0 A 9,9 0 1 0 9,18 A 9,9 0 1 0 9,0 M 9,2 A 7,7 0 0 1 9,16 Z" Fill="{DynamicResource Dim}"/>
       </Button>
-      <Button Name="Hide" Content="Hide to tray"/>
+      <Button Name="Hide" BorderThickness="1" Content="Hide to tray"/>
     </StackPanel>
   </Grid>
 </StackPanel>

@@ -2,7 +2,7 @@
 
 # WakePair · Keyboard & Mouse Keep Alive
 
-Keep your computer awake while you read, present, or step away from your desk. Give your keyboard and mouse different idle limits, down to the second. WakePair runs in the Windows system tray or the Mac menu bar.
+Keep your computer awake while you read, present, or step away from your desk. Give your keyboard and mouse different idle limits, down to the second. WakePair runs in the Windows system tray or the Mac menu bar. Version 1.1 brings a silver and graphite finish, with native Liquid Glass controls on macOS 26 and frosted panels on earlier supported Macs.
 
 **[Download for Windows](https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest/download/WakePair.exe)** &nbsp; · &nbsp; **[Download for Mac](https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest/download/WakePair.dmg)** &nbsp; · &nbsp; [Website](https://wakepair.pages.dev/) &nbsp; · &nbsp; [Device guide](docs/devices.md) &nbsp; · &nbsp; [Releases & checksums](https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest)
 
