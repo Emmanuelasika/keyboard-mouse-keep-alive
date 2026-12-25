@@ -48,6 +48,7 @@ The timers use keyboard and pointer activity recognized by the operating system.
 | --- | --- |
 | Computer keep awake | Requests protection from automatic system sleep while either timer has time left. Display sleep, security policies, manual sleep and lid behavior may still apply. |
 | Optional mouse jiggler | Nudges the on-screen pointer one pixel on Windows or one point on Mac, then returns it. Runs every 30 seconds during an active mouse timer, with checks for recent movement and dragging. Sends no clicks or keystrokes. |
+| Maintain Bluetooth connection (Windows 1.2.1, experimental) | Select a Bluetooth LE keyboard or mouse and enable the switch to request reconnection while its timer runs. **Linked** shows the Windows connection. The counter shows observed disconnects. Off by default. [Setup and test](https://wakepair.pages.dev/guides/wakepair-windows/#maintain-a-bluetooth-connection). |
 | Optional Bluetooth LE battery check | Requests a battery reading from a selected compatible device about every 30 seconds during its active timer. USB receivers generally do not expose this service. |
 
 **Will it keep a wireless keyboard or mouse from going to sleep?** That depends on the device firmware. Simulated pointer movement happens on the computer. Even a successful Bluetooth battery reading cannot guarantee that the next physical keypress or movement will register. WakePair does not flash firmware or write settings to your accessories.

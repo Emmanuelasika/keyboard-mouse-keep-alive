@@ -176,6 +176,10 @@
   <StackPanel Name="Cards"/>
   <Border Style="{StaticResource Group}" Padding="18,10,18,8" Margin="0,0,0,10">
     <StackPanel>
+      <CheckBox Name="KeepBluetooth" Content="Maintain Bluetooth connection" FontWeight="SemiBold"
+                ToolTip="Experimental. Reconnects selected Bluetooth LE inputs when available. May use more battery. Devices can still sleep."/>
+      <TextBlock Text="Tries to reconnect selected devices. They can still sleep." Style="{StaticResource Small}" Margin="0,0,0,6"/>
+      <Border Background="{DynamicResource Line}" Height="1" Margin="0,0,0,4"/>
       <CheckBox Name="Nudge" Content="Nudge the pointer" FontWeight="SemiBold"/>
       <TextBlock Text="Moves one pixel and back every 30s during the mouse timer." Style="{StaticResource Small}" Margin="0,0,0,10"/>
       <Border Background="{DynamicResource Line}" Height="1"/>

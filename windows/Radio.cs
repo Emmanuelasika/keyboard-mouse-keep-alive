@@ -26,6 +26,56 @@ internal static class Radio {
         }
         return ids;
     }
+    // A maintained connection lets Windows reconnect when the radio is available.
+    // It cannot make a sleeping peripheral transmit input.
+    internal sealed class Link : IDisposable {
+        BluetoothLEDevice device;
+        GattSession session;
+        bool closed,wasConnected;
+        internal readonly string Address;
+        internal bool Ready,Connected,Failed;
+        internal int Drops;
+        internal long LastDrop;
+        internal Link(string address){Address=address;}
+        internal async Task Open(string name){
+            BluetoothLEDevice d=null;
+            GattSession s=null;
+            try{
+                d=await WaitFor<BluetoothLEDevice>(BluetoothLEDevice.FromBluetoothAddressAsync(Convert.ToUInt64(Address,16)));
+                if(closed)return;
+                if(d==null || !d.DeviceInformation.Pairing.IsPaired || !string.Equals(name,d.Name,StringComparison.OrdinalIgnoreCase)){Failed=true;return;}
+                s=await WaitFor<GattSession>(GattSession.FromDeviceIdAsync(d.BluetoothDeviceId));
+                if(closed)return;
+                if(s==null || !s.CanMaintainConnection){Failed=true;return;}
+                s.MaintainConnection=true;
+                if(!s.MaintainConnection){Failed=true;return;}
+                session=s; device=d; s=null; d=null;
+                Ready=true;
+                Inspect();
+            }catch{Failed=true;}
+            finally{
+                if(s!=null)try{s.Dispose();}catch{}
+                if(d!=null)try{d.Dispose();}catch{}
+            }
+        }
+        internal void Inspect(){
+            if(!Ready || closed)return;
+            try{
+                bool current=device.ConnectionStatus==BluetoothConnectionStatus.Connected;
+                if(wasConnected && !current){Drops++;LastDrop=Engine.Now;}
+                Connected=wasConnected=current;
+            }catch{Failed=true;Connected=false;}
+        }
+        public void Dispose(){
+            if(closed)return;
+            closed=true; Ready=false; Connected=false;
+            if(session!=null){
+                try{session.MaintainConnection=false;}catch{}
+                try{session.Dispose();}catch{}
+            }
+            if(device!=null)try{device.Dispose();}catch{}
+        }
+    }
     internal static async Task<string> Ping(string name, string address) {
         using (var d=await WaitFor<BluetoothLEDevice>(BluetoothLEDevice.FromBluetoothAddressAsync(Convert.ToUInt64(address,16)))) {
             if(d==null || !d.DeviceInformation.Pairing.IsPaired || !string.Equals(name,d.Name,StringComparison.OrdinalIgnoreCase))return "Unavailable";

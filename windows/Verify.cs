@@ -51,6 +51,11 @@ internal static class Verify {
         using(var engine=new Engine()){
             var ui=new Dashboard(engine,true);
             Capture(ui,"light.png");
+            Check(!engine.KeepBluetooth,"connection trial is opt-in");
+            var channel=engine.Devices[0];
+            channel.Link=new Radio.Link("000000000001");
+            channel.CloseLink();channel.CloseLink();
+            Check(channel.Link==null,"idempotent link release");
             if(!SystemParameters.HighContrast){
                 var frame=new Window{ShowInTaskbar=false,ShowActivated=false,Title="WakePair",Width=600,Height=120,
                     Left=-20000,Top=-20000,ResizeMode=ResizeMode.CanMinimize};

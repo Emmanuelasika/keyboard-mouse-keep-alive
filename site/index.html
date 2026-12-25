@@ -33,7 +33,7 @@
     "@id": "https://wakepair.pages.dev/#wakepair",
     "name": "WakePair",
     "alternateName": "WakePair Keyboard and Mouse Keep Alive",
-    "softwareVersion": "1.2.0",
+    "softwareVersion": "1.2.1",
     "operatingSystem": ["Windows 11 x64", "macOS 13 or later"],
     "applicationCategory": "UtilitiesApplication",
     "description": "A desktop utility that keeps the computer awake while a keyboard or mouse timer runs. Includes separate idle limits, optional pointer nudges and Bluetooth LE battery checks on compatible devices.",
@@ -80,7 +80,7 @@
           <a class="pill primary" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest/download/WakePair.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Windows <svg aria-hidden="true"><use href="#download"/></svg></a>
           <a class="pill secondary" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest/download/WakePair.dmg"><svg aria-hidden="true"><use href="#apple"/></svg>macOS <svg aria-hidden="true"><use href="#download"/></svg></a>
         </div>
-        <p class="small">Free &nbsp;·&nbsp; v1.2.0 &nbsp;·&nbsp; <a href="#get">Installation &amp; signing details</a></p>
+        <p class="small">Free &nbsp;·&nbsp; Windows v1.2.1 &nbsp;·&nbsp; Mac v1.2.0 &nbsp;·&nbsp; <a href="#get">Installation &amp; signing details</a></p>
       </div>
       <div class="studio" aria-hidden="true">
         <div class="aura"></div>
@@ -130,7 +130,7 @@
           <div><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 43V31m-6-18V5h12v8M17 31h14a3 3 0 0 0 3-3V13H14v15a3 3 0 0 0 3 3Zm3-8h8"/></svg>Wired USB</div>
           <div><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="7" y="8" width="34" height="25" rx="3"/><path d="M3 33h42l-3 6H6l-3-6Zm17 3h8"/></svg>Built-in</div>
         </div>
-        <p class="note">Some Bluetooth LE devices also support battery checks. Your keyboard or mouse still controls its own sleep behavior.</p>
+        <p class="note">On Windows, try the experimental Bluetooth connection switch to help selected devices reconnect. Your keyboard or mouse still controls its own sleep behavior.</p>
         <a class="accent" href="/guides/wireless-device-guide/">Browse the device guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
@@ -187,8 +187,8 @@
     <section id="questions" class="faq wrap" aria-labelledby="faq-title">
       <h2 id="faq-title">Questions,<br><em>answered.</em></h2>
       <div>
-        <details><summary>Will it stop my wireless keyboard or mouse from sleeping?</summary><p>It depends on the device. WakePair asks the computer to stay awake. Some peripherals still go to sleep on their own schedules. If yours supports Bluetooth LE battery checks, try them and test the first keystroke or mouse movement after a long break.</p></details>
-        <details><summary>Does WakePair work without Bluetooth?</summary><p>Yes. The keyboard and mouse timers use operating system input, including many 2.4 GHz USB receivers, wired peripherals and laptop keyboards and trackpads. Bluetooth is only needed for the separate battery checks.</p></details>
+        <details><summary>Will it stop my wireless keyboard or mouse from sleeping?</summary><p>WakePair keeps the computer awake while a timer runs. A keyboard or mouse can still sleep and miss the first input. On Windows, select a Bluetooth LE device and try <strong>Maintain Bluetooth connection</strong>. This experimental switch asks Windows to reconnect when the device is available. <a href="/guides/wakepair-windows/#maintain-a-bluetooth-connection">See how to test it</a>.</p></details>
+        <details><summary>Does WakePair work without Bluetooth?</summary><p>Yes. The keyboard and mouse timers use operating system input, including many 2.4 GHz USB receivers, wired peripherals and laptop keyboards and trackpads. Only the battery checks and connection maintenance require Bluetooth.</p></details>
         <details><summary>Does WakePair move the mouse?</summary><p>Only if you enable the optional pointer nudge. It moves the on-screen pointer slightly and returns it without clicking. A simulated movement on your computer cannot reset every physical mouse’s sleep timer.</p></details>
         <details><summary>Will my screen stay on?</summary><p>WakePair targets automatic system sleep. Display dimming, screen locks and other power policies may still apply. Keeping a laptop awake or polling battery levels can use more power.</p></details>
         <details><summary>How do I set different idle times?</summary><p>Set the keyboard and mouse timers separately in hours, minutes and seconds. Both default to five hours. Change a running timer and select <strong>Apply</strong> to restart just that countdown.</p></details>

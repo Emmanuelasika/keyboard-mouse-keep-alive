@@ -18,7 +18,7 @@ using System.Windows.Threading;
 [assembly:AssemblyTitle("WakePair")]
 [assembly:AssemblyDescription("Keyboard and Mouse Keep Alive")]
 [assembly:AssemblyProduct("WakePair")]
-[assembly:AssemblyVersion("1.2.0.0")]
+[assembly:AssemblyVersion("1.2.1.0")]
 internal sealed class Dashboard {
     internal readonly Engine Engine;
     internal readonly Border Root;
@@ -102,6 +102,13 @@ internal sealed class Dashboard {
         Theme(!sample && Read(Key,"Dark",Read(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize","AppsUseLightTheme","1")=="0"?"1":"0")=="1");
         cards=engine.Devices.Select(d=>new Card(this,d,sample)).ToArray();
         Find<Button>("Theme").Click+=(s,e)=>{Theme(!dark);Update();Save("Dark",dark?"1":"0");};
+        var keep=Find<CheckBox>("KeepBluetooth");
+        keep.IsChecked=Engine.KeepBluetooth=!sample && Read(Key,"KeepBluetooth","0")=="1";
+        keep.Click+=(s,e)=>{
+            Engine.KeepBluetooth=keep.IsChecked==true;
+            Save("KeepBluetooth",Engine.KeepBluetooth?"1":"0");
+            Engine.Tick();
+        };
         Find<CheckBox>("Nudge").Click+=(s,e)=>Engine.SetNudge(Find<CheckBox>("Nudge").IsChecked==true);
         var startup=Find<CheckBox>("Startup");startup.IsChecked=!sample && Read(StartupKey,"WakePair","")==Launch;
         startup.Click+=(s,e)=>{
@@ -284,6 +291,16 @@ internal sealed class Dashboard {
                 d.Address!="" && (feed==null || !feed.Sources[d.Type].Contains(d.Address))?"Device unavailable":
                 !d.Enabled?"Click a value to edit":left==0?"Input restarts this timer":d.Address==""?"All connections":
                 !feed.IsBle(d.Address)?"Selected input only":d.Reply==""?"Checking battery…":d.Reply;
+            var link=d.Link;
+            if(link!=null && d.Address==link.Address && d.Enabled && left>0 && valid && !dirty && now>=savedUntil){
+                if(link.Failed)sub.Text="Link request unavailable";
+                else if(!link.Ready)sub.Text="Checking Bluetooth…";
+                else if(!link.Connected)sub.Text="Bluetooth disconnected";
+                else sub.Text="Linked"+(link.Drops>0?" · "+link.Drops+" drop"+(link.Drops==1?"":"s"):"")+(d.Reply.EndsWith("%")?" · "+d.Reply.Substring(8):"");
+            }
+            sub.ToolTip=link!=null && link.Address==d.Address && link.Ready?
+                "Windows Bluetooth link only. The device may still sleep.\nObserved disconnects this session: "+link.Drops+
+                (link.Drops>0?" · last "+((now-link.LastDrop)/1000)+"s ago":""):null;
             apply.IsEnabled=valid && (dirty || !saved && savedUntil>0);
             start.Content=d.Enabled?"Stop":"Start";start.IsEnabled=d.Enabled||valid;
             AutomationProperties.SetName(start,start.Content+" "+d.Name);

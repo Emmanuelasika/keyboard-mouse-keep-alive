@@ -12,6 +12,23 @@ internal sealed class Channel {
     internal string Address="", Reply="";
     internal long Last, Next;
     internal bool Enabled, Busy;
+    internal Radio.Link Link;
+    long retryAt;
+    internal void CloseLink(){
+        if(Link!=null){Link.Dispose();Link=null;}
+        retryAt=0;
+    }
+    internal async void Maintain(string name,long now){
+        if(Link!=null && Link.Address!=Address)CloseLink();
+        if(Link!=null){
+            Link.Inspect();
+            if(!Link.Failed || now<retryAt)return;
+            CloseLink();
+        }
+        retryAt=now+60000;
+        Link=new Radio.Link(Address);
+        await Link.Open(name);
+    }
     internal Channel(int type) { Type=type; Name=type==1?"Keyboard":"Mouse"; }
 
     static bool Digits(string text) {
@@ -57,7 +74,7 @@ internal sealed class Engine : IDisposable {
     internal readonly Channel[] Devices={new Channel(1),new Channel(0)};
     internal readonly Dictionary<string,string> Names=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
     internal DeviceWindow Inputs;
-    internal bool Nudge,Holding,Failed,MissingInput;
+    internal bool KeepBluetooth,Nudge,Holding,Failed,MissingInput;
     internal Action Update;
     readonly DispatcherTimer timer=new DispatcherTimer();
     bool finding,closed;
@@ -95,7 +112,14 @@ internal sealed class Engine : IDisposable {
         if(now>=nextDiscovery)Discover();
         bool active=false;
         foreach(var d in Devices){
-            if(d.Left(now)<=0)continue;
+            bool running=d.Left(now)>0;
+            string selected;
+            if(KeepBluetooth && running && Inputs!=null && Inputs.IsBle(d.Address)
+                && Names.TryGetValue(d.Address,out selected)
+                && (Inputs.Sources[d.Type].Contains(d.Address) || (d.Link!=null && d.Link.Address==d.Address)))
+                d.Maintain(selected,now);
+            else d.CloseLink();
+            if(!running)continue;
             active=true;
             if(d.Address.Length!=0){
                 string name;
@@ -120,6 +144,7 @@ internal sealed class Engine : IDisposable {
     }
     public void Dispose(){
         closed=true;timer.Stop();
+        foreach(var d in Devices)d.CloseLink();
         if(Inputs!=null)Inputs.Dispose();
         if(Holding)SetThreadExecutionState(0x80000000u);
     }

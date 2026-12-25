@@ -19,6 +19,17 @@ Open the menu below **Keyboard**. Choose **Any keyboard** if you switch between 
 - **USB** can mean a wired device or a wireless receiver. Some receivers use a generic name. Unplug the receiver, choose **Refresh devices** and check which entry disappeared. Reconnect and refresh again. Keep another input available for this test.
 - **Built-in** covers inputs Windows identifies as internal, such as a laptop keyboard or touchpad. If a device is missing, try the general input option and test whether the timer resets.
 
+## Maintain a Bluetooth connection
+
+Windows version 1.2.1 adds an experimental switch. It starts off and can use extra battery when enabled.
+
+1. Select the named Bluetooth Low Energy keyboard or mouse in its menu. An **Any** selection covers all inputs and does not request a specific Bluetooth connection.
+2. Start the timer and turn on **Maintain Bluetooth connection**. Windows will try to reconnect when that device is available. Stopping or expiring its timer releases that request.
+3. Look for **Linked**. Hover over the status for the number of disconnects WakePair observed during this session. A link can stay active while the accessory sleeps.
+4. Leave the device alone past its usual sleep interval with time still on the timer. In a blank document, type one letter, or move the mouse once without clicking. Compare with the switch off, keeping the same device selected.
+
+The switch cannot change the accessory’s firmware timeout. You can turn it off without stopping the computer’s keep-awake timer.
+
 ## Change hours while a timer is running
 
 Click the number next to **hr**, type a value from 0 to 99 and press **Enter** or select **Apply**. The chosen timer restarts with the new duration. The other card keeps its own limit. Use the up and down arrow keys to adjust a number or **Esc** to discard changes. Minutes and seconds each accept 0 to 59. An unchanged value or an all-zero duration leaves Apply disabled.
@@ -33,4 +44,4 @@ Move the mouse to start its enabled countdown again. To switch to a five-hour se
 
 In version 1.2, **Open at sign-in** launches the tray app and restarts the timers you left enabled. Stop a timer before quitting to leave it off next time. A **Start** button means that card is stopped. Turn off the sign-in option before moving or deleting the EXE.
 
-Windows may still turn off the screen, and a wireless accessory can enter its own sleep mode. To see whether a battery check helps your particular keyboard, leave it untouched past its usual sleep interval and press one letter once. Repeat with the check off and compare the first letter in each trial.
+Windows may still turn off the screen, and a wireless accessory can enter its own sleep mode. For a quick check, watch the countdown reset when you type on the selected keyboard.
