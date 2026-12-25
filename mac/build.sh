@@ -24,7 +24,7 @@ for arch in arm64 x86_64; do
         -o "$stage/WakePair-$arch"
 done
 lipo -create "$stage/WakePair-arm64" "$stage/WakePair-x86_64" -output "$exe"
-lipo -verify_arch arm64 x86_64 "$exe"
+lipo "$exe" -verify_arch arm64 x86_64
 codesign --force --sign - --timestamp=none "$app"
 codesign --verify --strict --verbose=2 "$app"
 "$exe" --test
