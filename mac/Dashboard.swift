@@ -126,20 +126,40 @@ private struct ChannelCard: View {
                     TimeField(text: $channel.hours, unit: "h", label: "\(channel.title) hours")
                     TimeField(text: $channel.minutes, unit: "m", label: "\(channel.title) minutes")
                     TimeField(text: $channel.secondsField, unit: "s", label: "\(channel.title) seconds")
-                }.disabled(channel.enabled)
+                }
+                .onSubmit {
+                    if channel.canApply {
+                        channel.apply()
+                        refresh()
+                    }
+                }
                 Spacer()
-                if channel.enabled && channel.remaining > 0 {
-                    ProgressView(value: Double(channel.remaining), total: Double(channel.limit ?? 1))
-                        .frame(width: 115).tint(Color.primary)
-                        .accessibilityLabel("Time left")
+                if channel.enabled {
+                    Button("Apply") {
+                        channel.apply()
+                        refresh()
+                    }
+                    .glassAction().controlSize(.large)
+                    .disabled(!channel.canApply)
+                    .accessibilityLabel("Apply \(channel.title) duration")
+                    .help("Restart this timer with the new duration")
                 } else {
                     Text("Hours, min, sec").font(.caption).foregroundStyle(.secondary)
                 }
             }
+            if channel.limit == nil {
+                Text("Use 0–99 hours and 0–59 minutes and seconds. Minimum 1s.")
+                    .font(.caption).foregroundStyle(.red)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if channel.enabled {
+                ProgressView(value: Double(channel.remaining), total: Double(channel.appliedLimit))
+                    .tint(Color.primary)
+                    .accessibilityLabel("Time left")
+            }
             if !radio.names.isEmpty || channel.selection != nil {
                 Divider()
                 HStack {
-                    Picker("Battery", selection: $channel.selection) {
+                    Picker("Bluetooth battery", selection: $channel.selection) {
                         Text("Off").tag(Optional<UUID>.none)
                         if let id = channel.selection, radio.names[id] == nil {
                             Text("Unavailable").tag(Optional(id))
@@ -199,13 +219,15 @@ struct Dashboard: View {
                     Text(radio.message).foregroundStyle(.secondary).font(.callout)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer()
-                    Button("Find devices") { radio.refresh() }.glassAction()
+                    Button("Find batteries") { radio.refresh() }.glassAction()
                 }
             }
             .padding(.horizontal, 18).padding(.vertical, 14)
             .modifier(GlassPanel())
-            Text("Timers prevent Mac idle sleep. Accessories may still sleep.")
+            Text("Built-in, USB and Bluetooth input resets the matching timer. Bluetooth selection is only for battery checks.")
                 .font(.caption).foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
         }
         .padding(.horizontal, 21).padding(.bottom, 16).padding(.top, 32)

@@ -74,6 +74,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
     @MainActor static func main() throws {
         if CommandLine.arguments.contains("--test") {
             testTimers()
+            testChannelEditing()
         } else {
             let application = NSApplication.shared
             application.setActivationPolicy(.accessory)

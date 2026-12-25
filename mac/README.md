@@ -10,13 +10,14 @@ Open the WakePair disk image, drag **WakePair** into **Applications**, and eject
 
 1. Set the hours, minutes and seconds for **Keyboard** and **Mouse**. Both default to five hours. Valid limits range from one second to 99 hours, 59 minutes and 59 seconds.
 2. Select **Start** on either or both cards. WakePair asks macOS to prevent automatic system sleep while either countdown has time left. Display sleep and manual sleep remain available.
-3. Choose **Stop** to edit a running timer. Closing the window keeps the timers running. Use the keyboard icon in the menu bar to reopen the window or quit.
+3. Edit any field while the timer runs. Select **Apply** or press Return in that field to restart that timer with its new limit. The current countdown continues until you apply a valid change. **Stop** remains available even during an invalid edit.
+4. Closing the window keeps the timers running. Use the keyboard icon in the menu bar to reopen the window or quit.
 
-Keyboard activity resets the keyboard timer. Pointer, scrolling and button activity reset the mouse timer. Once a timer reaches zero it waits for the next input. Built-in and external devices share these input counters. WakePair reads event counts without recording individual keys. It saves the limits when you start each timer.
+Keyboard activity resets the keyboard timer. Pointer, scrolling and button activity reset the mouse timer. Once a timer reaches zero it waits for the next input. Built-in, USB and Bluetooth devices share these input counters. WakePair reads event counts without recording individual keys. It saves the limits on Start and Apply. Both timers start off when you launch the app.
 
 ## Optional features
 
-**Find devices** asks macOS for Bluetooth access and lists connected peripherals exposing the standard Bluetooth Low Energy battery service. Select the corresponding accessory on each card. During that timer’s active period, WakePair requests its battery level every 30 seconds. A percentage confirms a reply. Firmware can still put the device to sleep. A receiver-only mouse can reset the mouse timer even if it never appears in this list.
+**Find batteries** asks macOS for Bluetooth access and lists connected peripherals exposing the standard Bluetooth Low Energy battery service. Selecting an accessory only affects battery checks. During that timer’s active period, WakePair requests its battery level every 30 seconds. A percentage confirms a reply. Firmware can still put the device to sleep. A receiver-only mouse can reset the mouse timer even if it never appears in this list.
 
 **Nudge the pointer** moves the cursor one point and back every 30 seconds while the mouse timer runs. It skips nudges during recent movement or while a mouse button is down. The cursor moves on the Mac without posting a click or sending movement to the physical accessory.
 
