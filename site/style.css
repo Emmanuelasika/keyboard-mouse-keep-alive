@@ -106,7 +106,7 @@ h1 span,.connections h2 span {
 .small { font-size:13px; color:#ccccd2; letter-spacing:.003em }
 .small a,.notice a,.faq p a { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; text-decoration-color:currentColor }
 .small a:hover { color:white }
-.studio { display:flex; margin:clamp(44px,6.1svh,74px) auto 0; width:min(84%,112svh,1080px); position:relative; gap:4%; align-items:center; perspective:1100px }
+.studio { pointer-events:none; display:flex; margin:clamp(44px,6.1svh,74px) auto 0; width:min(84%,112svh,1080px); position:relative; gap:4%; align-items:center; perspective:1100px }
 .aura { width:138%; position:absolute; height:240%; left:-19%; top:-67%; z-index:-1; background:radial-gradient(ellipse,#ffffff2b 0%,#dadaee10 42%,transparent 69%) }
 .keyboard { width:78%; transform:rotateX(8deg) rotateZ(-2deg) }
 .mouse { width:17%; transform:translateY(4%) rotateZ(9deg) }
