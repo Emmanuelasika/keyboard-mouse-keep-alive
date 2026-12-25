@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WakePair — Keyboard &amp; Mouse Keep Alive for Windows and Mac</title>
+  <meta name="description" content="Keep your computer awake with separate keyboard and mouse idle timers. Free for Windows and macOS, with optional mouse movement and Bluetooth LE battery checks.">
+  <link rel="canonical" href="https://wakepair.pages.dev/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#06191f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WakePair">
+  <meta property="og:title" content="WakePair — Keyboard &amp; Mouse Keep Alive">
+  <meta property="og:description" content="Two independent timers keep your computer awake. Free for Windows and Mac.">
+  <meta property="og:url" content="https://wakepair.pages.dev/">
+  <meta property="og:image" content="https://wakepair.pages.dev/social.png">
+  <meta property="og:image:alt" content="WakePair keyboard and mouse with mint green keys">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WakePair — Keyboard &amp; Mouse Keep Alive">
+  <meta name="twitter:description" content="Set independent idle timers for your keyboard and mouse. Free for Windows and macOS.">
+  <meta name="twitter:image" content="https://wakepair.pages.dev/social.png">
+  <noscript><link rel="stylesheet" href="/static.css"></noscript>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/hero-keyboard.svg" as="image">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/site.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://wakepair.pages.dev/#wakepair",
+    "name": "WakePair",
+    "alternateName": "WakePair Keyboard and Mouse Keep Alive",
+    "operatingSystem": ["Windows 11 x64", "macOS 13 or later"],
+    "applicationCategory": "UtilitiesApplication",
+    "description": "A desktop utility that keeps the computer awake while a keyboard or mouse timer runs. Includes separate idle limits, optional pointer nudges and Bluetooth LE battery checks on compatible devices.",
+    "url": "https://wakepair.pages.dev/",
+    "image": "https://wakepair.pages.dev/social.png",
+    "screenshot": ["https://wakepair.pages.dev/windows.png", "https://wakepair.pages.dev/macos.png"],
+    "downloadUrl": ["https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest/download/WakePair.exe","https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest/download/WakePair.dmg"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Emmanuelasika", "url": "https://github.com/Emmanuelasika" }
+  }
+  </script>
+</head>
+<body id="top">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="windows" viewBox="0 0 24 24"><path d="M2 2h9.2v9.2H2zM12.8 2H22v9.2h-9.2zM2 12.8h9.2V22H2zm10.8 0H22V22h-9.2z"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24"><path d="M16.8 1c.1 1.4-.5 2.7-1.3 3.6-.9 1-2 1.6-3.4 1.5-.1-1.3.5-2.7 1.4-3.6A5.2 5.2 0 0 1 16.8 1ZM20.9 8.5c-1.4.9-2.5 2.3-2.5 4.3 0 2.5 1.8 4 3 4.5a15 15 0 0 1-2 3.7c-1 1.4-1.9 2.1-3.1 2.1-1.4 0-2.2-1-3.9-1s-2.6 1-3.8 1c-1.2 0-2.3-.9-3.4-2.4-2.8-3.8-4.1-9-1.5-12.3A5.8 5.8 0 0 1 8 6.3c1.7 0 3 1 4.2 1 1 0 2.7-1.1 4.3-1.1 1.7 0 3.3.7 4.4 2.3Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="keys" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="9" width="36" height="23" rx="4"/><path d="M8 15h1m4.7 0h1m4.7 0h1m4.7 0h1m4.7 0h1M8 20h1m4.7 0h1m4.7 0h1m4.7 0h1m4.7 0h1M13 26h14"/></g></symbol>
+    <symbol id="rest" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-width="2" d="M34 25A16 16 0 0 1 15 5a16 16 0 1 0 19 20Z"/></symbol>
+    <symbol id="pointer" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="22" height="34" rx="11"/><path d="M20 10v6"/></g></symbol>
+  </svg>
+
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top"><img src="/icon.svg" width="34" height="34" alt="">WakePair</a>
+      <a class="desktop" href="#timers">How it works</a>
+      <a class="desktop" href="#devices">Compatibility</a>
+      <a class="desktop" href="#questions">FAQ</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="#get" class="nav-cta">Download</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="launch" aria-labelledby="headline">
+      <div class="launch-copy">
+        <p class="eyebrow">Keyboard &amp; mouse keep alive</p>
+        <h1 id="headline">Stay <span>awake.</span></h1>
+        <p class="intro">Keep your computer awake with separate idle timers for your keyboard and mouse.</p>
+        <div class="buttons">
+          <a class="pill primary" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest/download/WakePair.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Windows <svg aria-hidden="true"><use href="#download"/></svg></a>
+          <a class="pill secondary" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest/download/WakePair.dmg"><svg aria-hidden="true"><use href="#apple"/></svg>macOS <svg aria-hidden="true"><use href="#download"/></svg></a>
+        </div>
+        <p class="small">Free downloads &nbsp;·&nbsp; <a href="#get">Installation &amp; signing details</a></p>
+      </div>
+      <div class="studio" aria-hidden="true">
+        <div class="aura"></div>
+        <div class="keyboard"><img src="/hero-keyboard.svg" fetchpriority="high" width="1400" height="500" alt=""></div>
+        <div class="mouse"><img src="/hero-mouse.svg" fetchpriority="high" width="320" height="500" alt=""></div>
+      </div>
+    </section>
+
+    <section class="story wrap" id="timers" aria-labelledby="story-title">
+      <h2 class="sr" id="story-title">How WakePair works</h2>
+      <div class="timepiece" aria-hidden="true">
+        <div class="dial">
+          <svg class="ring" viewBox="0 0 400 400">
+            <circle class="track" cx="200" cy="200" r="189"/>
+            <circle class="ticks" cx="200" cy="200" r="166" pathLength="120" stroke-dasharray=".21 .79"/>
+            <circle class="arc" cx="200" cy="200" r="189" pathLength="100" stroke-dasharray="100 100"/>
+          </svg>
+          <div class="readout"><svg><use href="#keys"/></svg><strong>05:00:00</strong><span>Keyboard</span></div>
+        </div>
+      </div>
+      <div class="chapters">
+        <article>
+          <p class="eyebrow">01 &nbsp; Keyboard</p>
+          <h3>Time to <em>think.</em></h3>
+          <p>Take your hands off the keys. Set an idle limit in hours, minutes and seconds. Typing starts the keyboard countdown over.</p>
+        </article>
+        <article>
+          <p class="eyebrow">02 &nbsp; Mouse</p>
+          <h3>Move at <em>your pace.</em></h3>
+          <p>Give the mouse its own schedule. Try twenty minutes for the mouse and five hours for the keyboard. You can also turn on a tiny pointer nudge.</p>
+        </article>
+        <article>
+          <p class="eyebrow">03 &nbsp; Idle sleep</p>
+          <h3>Rest comes <em>naturally.</em></h3>
+          <p>Either running timer keeps your computer awake. Once both reach zero, your usual power settings take over. Each enabled timer restarts when you use that input again.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="connections" id="devices" aria-labelledby="devices-title">
+      <div class="wrap">
+        <h2 id="devices-title">Plug in. <span>Pair up.</span></h2>
+        <p>WakePair uses the keyboard and pointer input your operating system recognizes. That includes wired and wireless setups.</p>
+        <div class="types">
+          <div><svg aria-hidden="true" viewBox="0 0 48 48"><path d="m14 14 20 20-10 9V5l10 9-20 20"/></svg>Bluetooth</div>
+          <div><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="15" y="23" width="18" height="20" rx="4"/><path d="M18 23V13h12v10m-9-5v1m6-1v1M13 9q11-9 22 0m-15 24h8"/></svg>USB receiver</div>
+          <div><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 43V31m-6-18V5h12v8M17 31h14a3 3 0 0 0 3-3V13H14v15a3 3 0 0 0 3 3Zm3-8h8"/></svg>Wired USB</div>
+          <div><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="7" y="8" width="34" height="25" rx="3"/><path d="M3 33h42l-3 6H6l-3-6Zm17 3h8"/></svg>Built-in</div>
+        </div>
+        <p class="note">Some Bluetooth LE devices also support battery checks. Your keyboard or mouse still controls its own sleep behavior.</p>
+        <a class="accent" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/blob/main/docs/devices.md">Browse the device guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+
+    <section class="get wrap" id="get" aria-labelledby="get-title">
+      <h2 id="get-title">Get <em>WakePair.</em></h2>
+      <div class="platforms" hidden>
+        <button type="button" aria-controls="win" aria-pressed="true"><svg aria-hidden="true"><use href="#windows"/></svg>Windows</button>
+        <button type="button" aria-controls="mac" aria-pressed="false"><svg aria-hidden="true"><use href="#apple"/></svg>macOS</button>
+      </div>
+      <div id="win" class="platform">
+        <div class="screen"><a href="/windows.png" aria-label="Open full-size Windows screenshot"><img src="/windows.png" loading="lazy" alt="WakePair keyboard and mouse timer controls on Windows"></a></div>
+        <div class="install">
+          <h3>Windows 11</h3>
+          <p class="file">64-bit &nbsp;·&nbsp; Portable EXE</p>
+          <ol>
+            <li>Download and open <strong>WakePair.exe</strong>.</li>
+            <li>Enter each idle limit and select <strong>Start</strong> for the timers you want.</li>
+            <li>Use the system tray icon to adjust or stop WakePair.</li>
+          </ol>
+          <a class="pill dark" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest/download/WakePair.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Download for Windows<svg aria-hidden="true"><use href="#download"/></svg></a>
+          <p class="notice">This build is unsigned. Windows may show a SmartScreen warning. Review the <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest">release details</a> before opening.</p>
+        </div>
+      </div>
+      <div id="mac" class="platform">
+        <div class="screen"><a href="/macos.png" aria-label="Open full-size macOS screenshot"><img src="/macos.png" loading="lazy" alt="WakePair keyboard and mouse timer controls on macOS"></a></div>
+        <div class="install">
+          <h3>macOS 13+</h3>
+          <p class="file">Apple silicon &amp; Intel &nbsp;·&nbsp; DMG</p>
+          <ol>
+            <li>Open <strong>WakePair.dmg</strong> and drag WakePair to Applications.</li>
+            <li>Launch the app from Applications. Open WakePair in the menu bar.</li>
+            <li>Enter each idle limit and select <strong>Start</strong> for the timers you want.</li>
+          </ol>
+          <a class="pill dark" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest/download/WakePair.dmg"><svg aria-hidden="true"><use href="#apple"/></svg>Download for macOS<svg aria-hidden="true"><use href="#download"/></svg></a>
+          <p class="notice">This build is ad hoc signed and has no Apple notarization. macOS may block it. Review the <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest">release details</a> and <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a> before opening.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions" class="faq wrap" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions,<br><em>answered.</em></h2>
+      <div>
+        <details><summary>Will it stop my wireless keyboard or mouse from sleeping?</summary><p>It depends on the device. WakePair asks the computer to stay awake. Some peripherals still go to sleep on their own schedules. If yours supports Bluetooth LE battery checks, try them and test the first keystroke or mouse movement after a long break.</p></details>
+        <details><summary>Does WakePair work without Bluetooth?</summary><p>Yes. The keyboard and mouse timers use operating system input, including many 2.4 GHz USB receivers, wired peripherals and laptop keyboards and trackpads. Bluetooth is only needed for the separate battery checks.</p></details>
+        <details><summary>Does WakePair move the mouse?</summary><p>Only if you enable the optional pointer nudge. It moves the on-screen pointer slightly and returns it without clicking. A simulated movement on your computer cannot reset every physical mouse’s sleep timer.</p></details>
+        <details><summary>Will my screen stay on?</summary><p>WakePair targets automatic system sleep. Display dimming, screen locks and other power policies may still apply. Keeping a laptop awake or polling battery levels can use more power.</p></details>
+        <details><summary>How do I set different idle times?</summary><p>Set the keyboard and mouse timers separately in hours, minutes and seconds. Both default to five hours. Select <strong>Stop</strong> to edit a running timer, then <strong>Start</strong> to apply the new time.</p></details>
+        <details><summary>What does it record?</summary><p>WakePair uses activity signals to reset the timers. It does not record what you type or send your input to a server. You can review the <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">source on GitHub</a>.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="/icon.svg" width="32" height="32" alt="">WakePair</a>
+      <a href="#get">Downloads</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/issues">Report an issue</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
