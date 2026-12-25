@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireless keyboard and mouse model directory | WakePair</title>
+<meta name="description" content="Look up 280 keyboard, mouse and set entries by brand, model or connection. Check documented receiver and Bluetooth options and open manufacturer references.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wakepair.pages.dev/guides/wireless-device-guide/"><link rel="icon" href="/icon.svg">
+<meta property="og:url" content="https://wakepair.pages.dev/guides/wireless-device-guide/"><meta property="og:type" content="article">
+<meta property="og:title" content="Wireless keyboard and mouse model directory"><meta property="og:site_name" content="WakePair">
+<meta property="og:description" content="Look up 280 keyboard, mouse and set entries by brand, model or connection. Check documented receiver and Bluetooth options and open manufacturer references."><meta property="og:image" content="https://wakepair.pages.dev/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/guides/library.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "name": "Wireless keyboard and mouse model directory", "url": "https://wakepair.pages.dev/guides/wireless-device-guide/", "description": "Look up 280 keyboard, mouse and set entries by brand, model or connection. Check documented receiver and Bluetooth options and open manufacturer references.", "image": "https://wakepair.pages.dev/social.png", "inLanguage": "en", "headline": "Wireless keyboard and mouse connection guide", "author": {"@type": "Organization", "name": "WakePair", "url": "https://wakepair.pages.dev/"}, "mainEntityOfPage": "https://wakepair.pages.dev/guides/wireless-device-guide/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WakePair", "item": "https://wakepair.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://wakepair.pages.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "Wireless keyboard and mouse model directory", "item": "https://wakepair.pages.dev/guides/wireless-device-guide/"}]}]}</script><script defer src="/guides/library.js"></script>
+</head><body id="top" class="library"><a class="skip" href="#content">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="34" height="34" alt="">WakePair</a>
+      <a class="desktop" href="/#timers">How it works</a>
+      <a class="desktop" href="/#devices">Compatibility</a>
+      <a href="/guides/">Guides</a>
+      <a class="desktop" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+      <a href="/#get" class="nav-cta">Download</a>
+    </nav>
+  </header>
+
+  <main id="content"><div class="wrap"><div class="bread"><a href="/guides/">Guides</a> / Device settings</div>
+    <div class="reader"><div class="copy"><h1>Wireless keyboard and mouse connection guide</h1><div class="lead"><p><a href="#models">Search the model index</a> by brand or model. Check the switch on your device and the logo on its receiver to identify the connection. Swipe across wide tables to see every column.</p></div>
+
+<h2 id="freewolf-t96-test-results">Freewolf T96 test results</h2>
+<div aria-label="Scrollable data table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Connection tested</th>
+<th>Observed on Windows</th>
+<th>First input after deep sleep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Freewolf T96 keyboard</td>
+<td>Bluetooth LE</td>
+<td>Battery reads succeeded. Typing reset the app’s keyboard timer.</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Freewolf T96 mouse</td>
+<td>Bluetooth LE</td>
+<td>Battery reads succeeded. Mouse activity reset the app’s mouse timer.</td>
+<td>Unverified</td>
+</tr>
+</tbody>
+</table></div>
+<p>The original T96 utility recorded the input resets. WakePair 1.2 also returned both battery readings and listed T96-BT2 under Keyboard and T96Mouse1 under Mouse on Windows. The devices were used before the full idle test could finish. The <a href="https://device.report/manual/21430030">T96 manual</a> distinguishes backlight standby from deeper sleep, when the keyboard can consume the first keypress. The 2.4 GHz receiver was outside this test.</p>
+<h2 id="which-connection-should-i-try">Which connection should I try?</h2>
+<div aria-label="Scrollable data table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Current connection</th>
+<th>What to expect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct Bluetooth Low Energy (BLE)</td>
+<td>A device exposing a readable <a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/BAS_v1.1/out/en/index-en.html">Bluetooth Battery Service</a> may answer a charge request. That reply alone cannot tell you whether the next physical keypress or movement will work.</td>
+</tr>
+<tr>
+<td>Bluetooth, version or mode unknown</td>
+<td>Check the device manual. Bluetooth branding alone does not establish support for BLE battery reads.</td>
+</tr>
+<tr>
+<td>2.4 GHz USB receiver</td>
+<td>A receiver may present a keyboard and mouse as USB input devices. A direct BLE battery check cannot reach a peripheral through that USB input interface. If the device offers Bluetooth as well, pair it directly and test again.</td>
+</tr>
+<tr>
+<td>Computer wake timer</td>
+<td>The timer asks the operating system to keep the computer awake. This works independently of the peripheral’s radio connection.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What about simulated pointer motion?</strong> Software can move the on-screen pointer without using the physical mouse sensor or keyboard switches. Each peripheral can still enter its own sleep mode.</p>
+<h2 id="model-index">Model index</h2><div class="finder"><label for="models">Find a keyboard or mouse</label><input autocomplete="off" id="models" placeholder="Search a brand, model or connection" type="search"/><span id="matches" role="status"></span><a hidden="" href="#freewolf-t96-test-results" id="t96">See Freewolf T96 keyboard and mouse test results ↑</a></div>
+<p><strong>Every entry below is untested with WakePair.</strong> The links document product names and connection options. An entry here does not guarantee a battery reply or delay hardware sleep. An absent model may still work. The index covers selected models, sets and hardware revisions. A plus sign means the device offers a choice of connections.</p>
+<ul>
+<li><a href="#office-keyboards-mice-and-sets">Office keyboards, mice and sets</a></li>
+<li><a href="#logitech-and-logitech-g">Logitech and Logitech G</a></li>
+<li><a href="#mechanical-compact-and-ergonomic-devices">Mechanical, compact and ergonomic devices</a></li>
+<li><a href="#gaming-keyboards-and-mice">Gaming keyboards and mice</a></li>
+</ul>
+<h3 id="office-keyboards-mice-and-sets">Office keyboards, mice and sets</h3>
+<div aria-label="Scrollable data table" class="table-scroll" role="region" tabindex="0"><table class="models">
+<thead>
+<tr>
+<th>Brand</th>
+<th>Device</th>
+<th>Models</th>
+<th>Connection and source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adesso</td>
+<td>Set</td>
+<td>WKB-1330CB</td>
+<td><a href="https://usa.adesso.com/product.php?id=2-4-ghz-wireless-desktop-keyboard-and-mouse-combo%2F">2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Anker</td>
+<td>Mouse</td>
+<td>2.4G Wireless Vertical Ergonomic Optical Mouse</td>
+<td><a href="https://www.anker.com/products/a7582">2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>Keyboard &amp; mouse</td>
+<td>Magic Keyboard, Magic Mouse</td>
+<td><a href="https://support.apple.com/guide/mac-help/connect-a-wireless-accessory-blth1004/mac">Bluetooth</a></td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>Keyboard</td>
+<td>Magic Keyboard with Numeric Keypad</td>
+<td><a href="https://support.apple.com/en-us/112037">Bluetooth</a></td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>Keyboard</td>
+<td>Magic Keyboard with Touch ID and Numeric Keypad</td>
+<td><a href="https://support.apple.com/en-ie/121953">Bluetooth</a></td>
+</tr>
+<tr>
+<td>Arteck</td>
+<td>Keyboard</td>
+<td>HB030B</td>
+<td><a href="https://www.arteck.com/keyboard/show-1.html">Bluetooth</a></td>
+</tr>
+<tr>
+<td>Arteck</td>
+<td>Keyboard</td>
+<td>HW192</td>
+<td><a href="https://www.arteck.com/keyboard/">2.4 GHz</a></td>
+</tr>
+<tr>
+<td>ASUS</td>
+<td>Keyboard</td>
+<td>Marshmallow KW100</td>
+<td><a href="https://www.asus.com/accessories/keyboards/asus-keyboard/asus-marshmallow-keyboard-kw100/">Bluetooth LE</a></td>
+</tr>
+<tr>
+<td>ASUS</td>
+<td>Mouse</td>
+<td>Marshmallow MD100</td>
+<td><a href="https://www.asus.com/us/accessories/mice-and-mouse-pads/asus-mouse-and-mouse-pad/asus-marshmallow-mouse-md100/techspec/">Bluetooth</a></td>
+</tr>
+<tr>
+<td>CHERRY</td>
+<td>Set</td>
+<td>DW 9000 SLIM</td>
+<td><a href="https://www.cherry.de/en-us/product/dw-9000-slim">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Dell</td>
+<td>Keyboard</td>
+<td>KB500, KB700, KB740</td>
+<td><a href="https://www.dell.com/en-ie/shop/keyboards-mice/apd/dell-universal-pairing-receiver-wr221/5gxk4/5gxk4">WR221 receiver</a></td>
+</tr>
+<tr>
+<td>Dell</td>
+<td>Mouse</td>
+<td>MS300, MS3320W, MS5120W, MS5320W, MS7421W</td>
+<td><a href="https://www.dell.com/en-ie/shop/keyboards-mice/apd/dell-universal-pairing-receiver-wr221/5gxk4/5gxk4">WR221 receiver</a></td>
+</tr>
+<tr>
+<td>Dell</td>
+<td>Set</td>
+<td>KM5221W, KM7120W, KM7321W</td>
+<td><a href="https://www.dell.com/en-ie/shop/keyboards-mice/apd/dell-universal-pairing-receiver-wr221/5gxk4/5gxk4">WR221 receiver</a></td>
+</tr>
+<tr>
+<td>Dell</td>
+<td>Set</td>
+<td>KM636, KM714, KM717</td>
+<td><a href="https://www.dell.com/en-ie/shop/keyboards-mice/apd/dell-universal-pairing-receiver-wr221/5gxk4/5gxk4">WR221 receiver</a></td>
+</tr>
+<tr>
+<td>Dell</td>
+<td>Keyboard</td>
+<td>WK717</td>
+<td><a href="https://www.dell.com/en-ie/shop/keyboards-mice/apd/dell-universal-pairing-receiver-wr221/5gxk4/5gxk4">WR221 receiver</a></td>
+</tr>
+<tr>
+<td>Dell</td>
+<td>Mouse</td>
+<td>WM126, WM326, WM514, WM527</td>
+<td><a href="https://www.dell.com/en-ie/shop/keyboards-mice/apd/dell-universal-pairing-receiver-wr221/5gxk4/5gxk4">WR221 receiver</a></td>
+</tr>
+<tr>
+<td>HP</td>
+<td>Set</td>
+<td>655 Wireless Keyboard and Mouse Combo</td>
+<td><a href="https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=c08798025#page=3">2.4 GHz</a></td>
+</tr>
+<tr>
+<td>HP</td>
+<td>Keyboard</td>
+<td>975 Dual-Mode</td>
+<td><a href="https://www.hp.com/us-en/shop/pdp/hp-975-dual-mode-wireless-keyboard-p-3z726aa-aba-1">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>HP</td>
+<td>Mouse</td>
+<td>935 Creator</td>
+<td><a href="https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=4AA7-9760ENW#page=2">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>JLab</td>
+<td>Keyboard</td>
+<td>GO Wireless</td>
+<td><a href="https://www.jlab.com/products/jlab-go-keyboard-black">Bluetooth + USB receiver</a></td>
+</tr>
+<tr>
+<td>Lenovo</td>
+<td>Set</td>
+<td>Essential Wireless Combo Gen 2</td>
+<td><a href="https://support.lenovo.com/se/sv/accessories/acc500323-essential_wireless_combo_gen2">2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Lenovo</td>
+<td>Mouse</td>
+<td>Go Wireless Multi-Device Mouse</td>
+<td><a href="https://support.lenovo.com/in/en/accessories/lenovogo_multi_device_mouse">Bluetooth</a></td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>Keyboard</td>
+<td>Bluetooth Keyboard</td>
+<td><a href="https://support.microsoft.com/en-us/surface/accessories/mouse-keyboard/use-microsoft-bluetooth-keyboard">Bluetooth</a></td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>Mouse</td>
+<td>Bluetooth Mouse</td>
+<td><a href="https://support.microsoft.com/en-us/surface/accessories/mouse-keyboard/use-microsoft-bluetooth-mouse">Bluetooth</a></td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>Keyboard</td>
+<td>Surface Keyboard 2nd Edition</td>
+<td><a href="https://support.microsoft.com/en-us/surface/accessories/mouse-keyboard/use-surface-keyboard">Bluetooth</a></td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>Mouse</td>
+<td>Surface Mouse</td>
+<td><a href="https://support.microsoft.com/en-us/surface/accessories/mouse-keyboard/use-surface-mouse">Bluetooth</a></td>
+</tr>
+<tr>
+<td>oraimo</td>
+<td>Set</td>
+<td>NimbleType OF-KK500N</td>
+<td><a href="https://ug.oraimo.com/product/oraimo-nimbletype-keyboard-kit--of-kk500n">2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Rapoo</td>
+<td>Set</td>
+<td>9300M</td>
+<td><a href="https://www.rapoo-eu.com/product/9300m/">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Rapoo</td>
+<td>Set</td>
+<td>9900M</td>
+<td><a href="https://www.rapoo-eu.com/product/9900m/">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Samsung</td>
+<td>Keyboard</td>
+<td>Smart Keyboard Trio 500</td>
+<td><a href="https://www.samsung.com/us/support/answer/ANS10005110/">Bluetooth</a></td>
+</tr>
+<tr>
+<td>Xiaomi</td>
+<td>Set</td>
+<td>Wireless Keyboard and Mouse Combo WXJS01YM</td>
+<td><a href="https://www.mi.com/global/product/xiaomi-wireless-keyboard-and-mouse-combo/specs/">2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Xiaomi</td>
+<td>Mouse</td>
+<td>Wireless Mouse 3</td>
+<td><a href="https://www.mi.com/global/product/xiaomi-wireless-mouse-3/">Bluetooth + 2.4 GHz</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="logitech-and-logitech-g">Logitech and Logitech G</h3>
+<p>For <a href="https://hub.sync.logitech.com/mx-anywhere-3/post/how-to-pair-and-unpair-a-logi-bolt-device-to-bluetooth-on-windows-0DODRYwrm30C0fV">Logi Bolt devices with Bluetooth</a>, test direct Bluetooth separately from the receiver. A model name can span several revisions. The <a href="https://pwr-solaar.github.io/Solaar/devices/">Solaar historical device list</a> identifies variants by their wireless product IDs. It documents receiver families, independent of WakePair.</p>
+<div aria-label="Scrollable data table" class="table-scroll" role="region" tabindex="0"><table class="models">
+<thead>
+<tr>
+<th>Brand</th>
+<th>Device</th>
+<th>Models</th>
+<th>Connection and source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logitech</td>
+<td>Keyboard</td>
+<td>Pebble Keys 2 K380s</td>
+<td><a href="https://www.logitech.com/en-us/shop/p/pebble-2-keyboard-mouse-combo.920-012198">Bluetooth</a> · <a href="https://www.logitech.com/blog/2023/09/06/make-your-statement-with-logitechs-pebble-2-collection/">Models</a></td>
+</tr>
+<tr>
+<td>Logitech</td>
+<td>Mouse</td>
+<td>Pebble Mouse 2 M350s</td>
+<td><a href="https://www.logitech.com/en-us/shop/p/pebble-2-keyboard-mouse-combo.920-012198">Bluetooth</a> · <a href="https://www.logitech.com/blog/2023/09/06/make-your-statement-with-logitechs-pebble-2-collection/">Models</a></td>
+</tr>
+<tr>
+<td>Logitech</td>
+<td>Set</td>
+<td>MX Keys S Combo (MX Keys S and MX Master 3S)</td>
+<td><a href="https://www.logitech.com/en-us/shop/p/mx-keys-s-combo.920-012274">Wireless combo</a></td>
+</tr>
+<tr>
+<td>Logitech</td>
+<td>Business keyboards</td>
+<td>MX Keys for Business, MX Keys Mini for Business, Wave Keys for Business, ERGO K860 for Business, Signature Slim Solar+ K980 for Business</td>
+<td><a href="https://hub.sync.logitech.com/receivers/post/logi-products-that-include-a-logi-bolt-usb-receiver-362XPvUASljzoJX">Logi Bolt</a></td>
+</tr>
+<tr>
+<td>Logitech</td>
+<td>Business mice</td>
+<td>M240 for Business, Signature M650 for Business, MX Anywhere 3S for Business, MX Master 3S for Business, MX Master 4 for Business, Lift for Business, ERGO M575 for Business</td>
+<td><a href="https://hub.sync.logitech.com/receivers/post/logi-products-that-include-a-logi-bolt-usb-receiver-362XPvUASljzoJX">Logi Bolt</a></td>
+</tr>
+<tr>
+<td>Logitech</td>
+<td>Business sets</td>
+<td>MK370 for Business, MK650 for Business, MK950 for Business, MK955 for Business, MX Keys Combo for Business Gen 2, MX Keys Mini Combo for Business</td>
+<td><a href="https://hub.sync.logitech.com/receivers/post/logi-products-that-include-a-logi-bolt-usb-receiver-362XPvUASljzoJX">Logi Bolt</a></td>
+</tr>
+<tr>
+<td>Logitech</td>
+<td>Keyboard</td>
+<td>K340, K350</td>
+<td><a href="https://news.logitech.com/press-releases/news-details/2009/Logitech-Unifying-Receiver-Eliminates-Need-for-Multiple-Wireless-Receivers-for-Keyboards-and-Mice/default.aspx/1000/">Unifying</a></td>
+</tr>
+<tr>
+<td>Logitech</td>
+<td>Keyboard</td>
+<td>K230, K270, K360, K375s, K400 Touch, K400 Plus, K520, K600 TV, K750 Solar, K780, K800, K830, TK820, Craft, MX Keys</td>
+<td><a href="https://pwr-solaar.github.io/Solaar/devices/">Unifying variants</a></td>
+</tr>
+<tr>
+<td>Logitech</td>
+<td>Mouse</td>
+<td>M505, M705 Marathon</td>
+<td><a href="https://news.logitech.com/press-releases/news-details/2009/Logitech-Unifying-Receiver-Eliminates-Need-for-Multiple-Wireless-Receivers-for-Keyboards-and-Mice/default.aspx/1000/">Unifying</a></td>
+</tr>
+<tr>
+<td>Logitech</td>
+<td>Mouse</td>
+<td>M150, M185, M310, M317, M325, M330, M345, M350, M510, M515 Couch, M525, M560, M585, M590, M600 Touch, M720 Triathlon, T400, T620</td>
+<td><a href="https://pwr-solaar.github.io/Solaar/devices/">Unifying variants</a></td>
+</tr>
+<tr>
+<td>Logitech</td>
+<td>Mouse</td>
+<td>Performance MX, Anywhere MX, MX Anywhere 2, MX Master, MX Master 2S, MX Vertical</td>
+<td><a href="https://pwr-solaar.github.io/Solaar/devices/">Unifying variants</a></td>
+</tr>
+<tr>
+<td>Logitech</td>
+<td>Mouse</td>
+<td>M175, M187, M215, M235, M305, M315, G7, G700, G700s, V450 Nano, V550 Nano, VX Nano</td>
+<td><a href="https://pwr-solaar.github.io/Solaar/devices/">Nano variants</a></td>
+</tr>
+<tr>
+<td>Logitech</td>
+<td>Set</td>
+<td>MK220, MK270, MK320, MK330, MK345, MK520, MK550, MK700, MK710</td>
+<td><a href="https://pwr-solaar.github.io/Solaar/devices/">Check revision</a></td>
+</tr>
+<tr>
+<td>Logitech G</td>
+<td>Keyboard</td>
+<td>G915 TKL</td>
+<td><a href="https://www.logitechg.com/en-us/shop/p/g915-tkl-wireless">LIGHTSPEED</a></td>
+</tr>
+<tr>
+<td>Logitech G</td>
+<td>Mouse</td>
+<td>G305 LIGHTSPEED</td>
+<td><a href="https://www.logitechg.com/en-us/shop/p/g305-lightspeed-wireless-gaming-mouse">LIGHTSPEED</a></td>
+</tr>
+<tr>
+<td>Logitech G</td>
+<td>Mouse</td>
+<td>G502 LIGHTSPEED</td>
+<td><a href="https://www.logitechg.com/en-us/shop/p/g502-lightspeed-wireless-gaming-mouse.910-005568">LIGHTSPEED</a></td>
+</tr>
+<tr>
+<td>Logitech G</td>
+<td>Mouse</td>
+<td>PRO X SUPERLIGHT 2</td>
+<td><a href="https://www.logitechg.com/en-us/shop/p/pro-x2-superlight-wireless-mouse.910-006795">LIGHTSPEED</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="mechanical-compact-and-ergonomic-devices">Mechanical, compact and ergonomic devices</h3>
+<div aria-label="Scrollable data table" class="table-scroll" role="region" tabindex="0"><table class="models">
+<thead>
+<tr>
+<th>Brand</th>
+<th>Device</th>
+<th>Models</th>
+<th>Connection and source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AJAZZ</td>
+<td>Keyboard</td>
+<td>AK820 Pro</td>
+<td><a href="https://ajazzstore.com/collections/for-office/products/ajazz-ak820-pro">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Akko</td>
+<td>Keyboard</td>
+<td>3068B Plus</td>
+<td><a href="https://en.akkogear.com/product/prunus-lannesiana-3068b-plus-mechanical-keyboard/">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>AULA</td>
+<td>Keyboard</td>
+<td>F75</td>
+<td><a href="https://aulagear.com/products/aula-f75">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Ducky</td>
+<td>Keyboard</td>
+<td>One X Mini Wireless</td>
+<td><a href="https://ducky.global/products/one-x-mini-wireless">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>EPOMAKER</td>
+<td>Keyboard</td>
+<td>TH66</td>
+<td><a href="https://orders.epomaker.com/manuals/TH66-manual%20updated-v2.pdf#page=1">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Evoluent</td>
+<td>Mouse</td>
+<td>VerticalMouse D Right Large (VMDLW)</td>
+<td><a href="https://evoluent.com/products/vmdlw/">USB receiver</a></td>
+</tr>
+<tr>
+<td>Evoluent</td>
+<td>Mouse</td>
+<td>VerticalMouse D Right Medium (VMDMW)</td>
+<td><a href="https://evoluent.com/products/vmdmw/">USB receiver</a></td>
+</tr>
+<tr>
+<td>HHKB</td>
+<td>Keyboard</td>
+<td>Professional HYBRID Type-S</td>
+<td><a href="https://hhkeyboard.us/hhkb/pro-hybrid-type-S">Bluetooth</a></td>
+</tr>
+<tr>
+<td>HHKB</td>
+<td>Keyboard</td>
+<td>Studio</td>
+<td><a href="https://hhkeyboard.us/hhkb-studio/product">Bluetooth</a></td>
+</tr>
+<tr>
+<td>IQUNIX</td>
+<td>Keyboard</td>
+<td>Magi65</td>
+<td><a href="https://iqunix.com/products/magi65">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Kensington</td>
+<td>Trackball</td>
+<td>SlimBlade Pro</td>
+<td><a href="https://www.kensington.com/p/products/electronic-control-solutions/trackballs/slimblade-pro-trackball/">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Keychron</td>
+<td>Keyboard</td>
+<td>K1 Max, K2 Max, K3 Max, K4 Max, K5 Max, K7 Max, K8 Max, K9 Max, K10 Max, K11 Max, K13 Max, K15 Max, K17 Max</td>
+<td><a href="https://www.keychron.com/pages/keychron-v-max-q-max-k-max-series-bluetooth-firmware">Bluetooth</a></td>
+</tr>
+<tr>
+<td>Keychron</td>
+<td>Keyboard</td>
+<td>Q1 Max, Q2 Max, Q3 Max, Q5 Max, Q6 Max, Q8 Max, Q10 Max, Q12 Max, Q13 Max, Q14 Max, Q15 Max</td>
+<td><a href="https://www.keychron.com/blogs/archived/keyboard-buying-guide">Bluetooth + 2.4 GHz</a> · <a href="https://www.keychron.com/pages/keychron-v-max-q-max-k-max-series-bluetooth-firmware">Models</a></td>
+</tr>
+<tr>
+<td>Keychron</td>
+<td>Keyboard</td>
+<td>V1 Max, V2 Max, V3 Max, V4 Max, V5 Max, V6 Max, V8 Max, V10 Max</td>
+<td><a href="https://www.keychron.com/blogs/archived/keyboard-buying-guide">Bluetooth + 2.4 GHz</a> · <a href="https://www.keychron.com/pages/keychron-v-max-q-max-k-max-series-bluetooth-firmware">Models</a></td>
+</tr>
+<tr>
+<td>Keychron</td>
+<td>Keyboard</td>
+<td>K2 HE, K3 HE, K4 HE, K8 HE, K10 HE, Q1 HE, Q3 HE, Q5 HE, Q6 HE</td>
+<td><a href="https://www.keychron.com/pages/keychron-v-max-q-max-k-max-series-bluetooth-firmware">Bluetooth</a></td>
+</tr>
+<tr>
+<td>Keychron</td>
+<td>Mouse</td>
+<td>M2, M2 mini, M3, M3 mini, M4, M5, M6, M7</td>
+<td><a href="https://www.keychron.com/pages/keychron-wireless-bluetooth-and-wired-mice">Wireless variants</a></td>
+</tr>
+<tr>
+<td>Kinesis</td>
+<td>Keyboard</td>
+<td>Advantage360 Pro</td>
+<td><a href="https://kinesis-ergo.com/wp-content/uploads/Advantage360-ZMK-KB360-PRO-Users-Manual-v12-11-23.pdf#page=10">Bluetooth LE</a></td>
+</tr>
+<tr>
+<td>Lofree</td>
+<td>Keyboard</td>
+<td>Flow Lite84</td>
+<td><a href="https://www.lofree.co/products/flow-lite84-mechanical-keyboard">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Matias</td>
+<td>Keyboard</td>
+<td>Wireless Aluminum Tenkeyless FK408BTB</td>
+<td><a href="https://matias.ca/sku/FK408BTB/">Bluetooth</a></td>
+</tr>
+<tr>
+<td>NuPhy</td>
+<td>Keyboard</td>
+<td>Air60 V2</td>
+<td><a href="https://nuphy.com/products/air60-v2">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>NuPhy</td>
+<td>Keyboard</td>
+<td>Air75 V2</td>
+<td><a href="https://nuphy.com/products/air75-v2">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>NuPhy</td>
+<td>Keyboard</td>
+<td>Air96 V2</td>
+<td><a href="https://nuphy.com/products/air96-v2">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Perixx</td>
+<td>Keyboard</td>
+<td>PERIBOARD-612</td>
+<td><a href="https://perixx.com/collections/all-product/products/periboard-612">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>ProtoArc</td>
+<td>Trackball</td>
+<td>EM04</td>
+<td><a href="https://www.protoarc.com/products/em04-wireless-trackball-mouse">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>ProtoArc</td>
+<td>Mouse</td>
+<td>EM18</td>
+<td><a href="https://www.protoarc.com/collections/em-series">Bluetooth</a></td>
+</tr>
+<tr>
+<td>REALFORCE</td>
+<td>Keyboard</td>
+<td>R3 Hybrid</td>
+<td><a href="https://www.realforce.co.jp/en/features/">Bluetooth</a></td>
+</tr>
+<tr>
+<td>Royal Kludge</td>
+<td>Keyboard</td>
+<td>RK61 tri-mode</td>
+<td><a href="https://rkgamingstore.com/products/rk61-60-percent-keyboard">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Royal Kludge</td>
+<td>Keyboard</td>
+<td>RK84 Wireless, RK84 Pro Wireless</td>
+<td><a href="https://rkgamingstore.com/collections/rk84">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Royal Kludge</td>
+<td>Keyboard</td>
+<td>RK96 tri-mode</td>
+<td><a href="https://rkgamingstore.com/collections/rk96">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Varmilo</td>
+<td>Keyboard</td>
+<td>Minilo75 Pro</td>
+<td><a href="https://varmilo.com/collections/minilo/products/minilo75-pro">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Womier</td>
+<td>Keyboard</td>
+<td>SK75</td>
+<td><a href="https://womierkeyboard.com/collections/75-layout-keyboards/products/womier-sk75-ansi-iso-via-wireless-aluminum-keyboard">Bluetooth + 2.4 GHz</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="gaming-keyboards-and-mice">Gaming keyboards and mice</h3>
+<p>Receiver names refer to specific product families. Check the linked manufacturer guide for the exact revision and any pairing requirements before switching receivers.</p>
+<div aria-label="Scrollable data table" class="table-scroll" role="region" tabindex="0"><table class="models">
+<thead>
+<tr>
+<th>Brand</th>
+<th>Device</th>
+<th>Models</th>
+<th>Connection and source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alienware</td>
+<td>Mouse</td>
+<td>AW720M</td>
+<td><a href="https://www.dell.com/en-us/shop/gaming/apd/alienware-tri-mode-wireless-gaming-mouse-aw720m-lunar-light/ddpjk/-">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>ASUS ROG</td>
+<td>Keyboard</td>
+<td>Azoth, Azoth Extreme, Azoth X, Falchion RX Low Profile, Strix Scope II 96 Wireless, Strix Scope II 96 RX Wireless</td>
+<td><a href="https://rog.asus.com/us/support/faq/1050878/">Omni receiver</a></td>
+</tr>
+<tr>
+<td>ASUS ROG</td>
+<td>Mouse</td>
+<td>Gladius III Wireless AimPoint, Harpe Ace Aim Lab Edition, Harpe Ace Extreme, Harpe Ace Mini, Keris II Ace, Keris II Origin, Keris Wireless AimPoint, Strix Impact III Wireless</td>
+<td><a href="https://rog.asus.com/us/support/faq/1050878/">Omni receiver</a></td>
+</tr>
+<tr>
+<td>BenQ ZOWIE</td>
+<td>Mouse</td>
+<td>EC1-CW, EC2-CW, EC3-CW</td>
+<td><a href="https://zowie.benq.com/en-us/news/2023/ec-cw-wireless-gaming-mice.html">Enhanced receiver</a></td>
+</tr>
+<tr>
+<td>Corsair</td>
+<td>Keyboard</td>
+<td>K57 RGB Wireless</td>
+<td><a href="https://help.corsair.com/hc/en-us/articles/4403176744717-SLIPSTREAM-Multipoint-FAQ">SLIPSTREAM</a></td>
+</tr>
+<tr>
+<td>Corsair</td>
+<td>Mouse</td>
+<td>Ironclaw RGB Wireless, Harpoon RGB Wireless, Sabre RGB Pro Wireless, M65 Ultra Wireless, Katar Elite Wireless, M75 Air Wireless</td>
+<td><a href="https://help.corsair.com/hc/en-us/articles/4403176744717-SLIPSTREAM-Multipoint-FAQ">SLIPSTREAM</a></td>
+</tr>
+<tr>
+<td>DAREU</td>
+<td>Mouse</td>
+<td>A950</td>
+<td><a href="https://dareu.com/products/dareu-a950-wireless-gaming-mouse/">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>DAREU</td>
+<td>Mouse</td>
+<td>A950 GM</td>
+<td><a href="https://dareu.com/products/dareu-a950-gm-triple-mode-wireless-gaming-mouse-with-charging-dock/">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Endgame Gear</td>
+<td>Mouse</td>
+<td>OP1we</td>
+<td><a href="https://img.endgamegear.com/assets/1/8/c/c/18cc20f7b59c873dad8e8cb2f8e93f91ded3411c_OP1we_Compliance_and_Safety_all_lang_170x660_160623_4.pdf#page=1">2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Fantech</td>
+<td>Mouse</td>
+<td>Aria XD7 Kailh</td>
+<td><a href="https://fantechworld.com/products/aria-xd7">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Fnatic</td>
+<td>Mouse</td>
+<td>BOLT Wireless</td>
+<td><a href="https://fnatic.com/gear/bolt-wireless-gaming-mouse">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Glorious</td>
+<td>Mouse</td>
+<td>Model D 2 Wireless</td>
+<td><a href="https://www.gloriousgaming.com/en-de/pages/model-d-2-wireless-product-guide">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Glorious</td>
+<td>Mouse</td>
+<td>Model O 2 Wireless</td>
+<td><a href="https://www.gloriousgaming.com/en-eu/pages/guide-model-o-2-wireless">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>HyperX</td>
+<td>Mouse</td>
+<td>Pulsefire Haste Wireless</td>
+<td><a href="https://hyperx.com/products/hyperx-pulsefire-haste-wireless">2.4 GHz</a></td>
+</tr>
+<tr>
+<td>LAMZU</td>
+<td>Mouse</td>
+<td>MAYA (4K compatible), ATLANTIS MINI, ATLANTIS MINI Champion Edition, THORN, ATLANTIS OG V2</td>
+<td><a href="https://lamzu.com/collections/accessories/products/lamzu-8k-ii-dongle">8K II receiver</a></td>
+</tr>
+<tr>
+<td>Mad Catz</td>
+<td>Mouse</td>
+<td>R.A.T. DWS</td>
+<td><a href="https://www.madcatz.com/en/Product/Detail/rat-dws">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>MCHOSE</td>
+<td>Mouse</td>
+<td>A5 V3</td>
+<td><a href="https://support.mchose.store/hc/en-us/articles/51146327706900-A5-V3-Mouse-FAQ-Troubleshooting-Guide">2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Ninjutso</td>
+<td>Mouse</td>
+<td>Sora V2 8K</td>
+<td><a href="https://ninjutso.com/products/ninjutso-sora-v2">SnappyFire 8K receiver</a></td>
+</tr>
+<tr>
+<td>Pulsar</td>
+<td>Mouse</td>
+<td>X2 v2, X2H, X2A, Xlite v3</td>
+<td><a href="https://support.pulsar.gg/hc/en-us/articles/58413468467353-4k-and-8k-Dongle-Compatibility">4K receiver (3395 versions)</a></td>
+</tr>
+<tr>
+<td>Pulsar</td>
+<td>Mouse</td>
+<td>X2 v3, X2 v3 eS, X2H v3, X2H v3 eS, X2A v3, X2A v3 eS, Xlite v4, Xlite v4 eS, X3, Feinmann F01</td>
+<td><a href="https://support.pulsar.gg/hc/en-us/articles/58413468467353-4k-and-8k-Dongle-Compatibility">8K receiver</a></td>
+</tr>
+<tr>
+<td>Razer</td>
+<td>Keyboard</td>
+<td>BlackWidow V3 Mini HyperSpeed</td>
+<td><a href="https://www.razer.com/gaming-keyboards/razer-blackwidow-v3-mini-hyperspeed">Bluetooth + HyperSpeed</a></td>
+</tr>
+<tr>
+<td>Razer</td>
+<td>Mouse</td>
+<td>Basilisk V3 X HyperSpeed</td>
+<td><a href="https://www.razer.com/gaming-mice/razer-basilisk-v3-x-hyperspeed?page=tech-specs">Bluetooth + HyperSpeed</a></td>
+</tr>
+<tr>
+<td>Redragon</td>
+<td>Keyboard</td>
+<td>K621 Horus TKL</td>
+<td><a href="https://redragonshop.com/products/k621-tkl-wireless-keyboard">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Redragon</td>
+<td>Mouse</td>
+<td>Impact Elite M913, Taipan Pro M810 Pro, K1NG M916 Pro</td>
+<td><a href="https://redragonshop.com/collections/wireless-mice">Wireless variants</a></td>
+</tr>
+<tr>
+<td>SteelSeries</td>
+<td>Mouse</td>
+<td>Aerox 3 Wireless (2022), Aerox 5 Wireless, Aerox 9 Wireless</td>
+<td><a href="https://steelseries.com/aerox">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>Turtle Beach</td>
+<td>Mouse</td>
+<td>Kone II Air</td>
+<td><a href="https://eu.turtlebeach.com/products/kone-ii-air-mouse">Bluetooth + 2.4 GHz</a></td>
+</tr>
+<tr>
+<td>VAXEE</td>
+<td>Mouse</td>
+<td>XE Wireless, ZYGEN NP-01S Wireless, OUTSET AX Wireless</td>
+<td><a href="https://vaxee.co/en/product.php?act=view&amp;id=213">VXD02 receiver</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="first-input-test">First-input test</h2>
+<ol>
+<li>Keep the computer awake for both trials. Open an empty text field. Pause the relevant WakePair checks and leave the external device untouched for longer than its usual sleep interval.</li>
+<li>For a keyboard, type one letter once. For a mouse, move it once without clicking. Record whether the first action registered. Ignore pointer movement generated by software.</li>
+<li>Repeat with the relevant checks enabled for longer than the same idle interval. Keep the connection, device, battery state and computer settings the same.</li>
+<li>Repeat each trial. If the device also responds immediately with checks paused, the test has not established any improvement. Report the keyboard and mouse separately, even for a set.</li>
+</ol>
+<h2 id="report-a-result">Report a result</h2>
+<p>Open a <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/issues/new">GitHub issue</a> with this information. Leave out serial numbers, Bluetooth addresses, computer names and personal screenshots.</p>
+<ul>
+<li>Brand, model and hardware revision if known</li>
+<li>Operating system and WakePair version</li>
+<li>Direct Bluetooth or receiver, including the receiver model</li>
+<li>Selected settings and actual idle duration</li>
+<li>Battery reply, unavailable or untested</li>
+<li>First physical input with checks paused and with checks active</li>
+<li>Number of trials and any observed delay</li>
+</ul>
+
+    <div class="actions"><a href="/#get">Get WakePair</a><a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/blob/main/docs/devices.md">Read on GitHub ↗</a></div></div><aside><b>On this page</b><a href="#freewolf-t96-test-results">Freewolf T96 test results</a><a href="#which-connection-should-i-try">Which connection should I try?</a><a href="#model-index">Model index</a><a href="#first-input-test">First-input test</a><a href="#report-a-result">Report a result</a><a class="all" href="/guides/">All guides ↗</a></aside></div>
+    <section class="next"><h2>Related guides</h2><div class="grid"><a class="topic" href="/guides/freewolf-t96-sleep-mode/"><b>Freewolf T96 sleep mode, backlight and missed keys</b><span>Check why a Freewolf T96 goes dark or misses the first key. Test keyboard and mouse wake times, identify Bluetooth names and adjust the backlight.</span></a><a class="topic" href="/guides/bluetooth-vs-usb-receiver/"><b>Bluetooth or USB Receiver for Your Keyboard and Mouse?</b><span>Choose Bluetooth or a 2.4 GHz USB receiver, check Logi Bolt and Unifying compatibility, and test which connection catches the first input after a break.</span></a><a class="topic" href="/guides/bluetooth-battery-level/"><b>Check Bluetooth Keyboard and Mouse Battery on Windows and Mac</b><span>Find your keyboard or mouse battery level on Windows 11 and Mac. Check why a percentage is missing and how to tell if a USB receiver is in use.</span></a></div></section></div></main><footer>
+    <div class="wrap">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="32" height="32" alt="">WakePair</a>
+      <a href="/#get">Downloads</a><a href="/guides/">Guides</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/issues">Report an issue</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+    </div>
+  </footer>
+</body></html>

@@ -11,7 +11,7 @@ Use **Ctrl+F** or **⌘F** to find your model number. Check the switch on the de
 | Freewolf T96 keyboard | Bluetooth LE | Battery reads succeeded. Typing reset the app’s keyboard timer. | Unverified |
 | Freewolf T96 mouse | Bluetooth LE | Battery reads succeeded. Mouse activity reset the app’s mouse timer. | Unverified |
 
-These results come from the original T96 utility that preceded WakePair. The devices were used before the full idle test could finish. The [T96 manual](https://device.report/manual/21430030) distinguishes backlight standby from deeper sleep, when the keyboard can consume the first keypress. The 2.4 GHz receiver was outside this test.
+The original T96 utility recorded the input resets. WakePair 1.2 also returned both battery readings and listed T96-BT2 under Keyboard and T96Mouse1 under Mouse on Windows. The devices were used before the full idle test could finish. The [T96 manual](https://device.report/manual/21430030) distinguishes backlight standby from deeper sleep, when the keyboard can consume the first keypress. The 2.4 GHz receiver was outside this test.
 
 ## Which connection should I try?
 

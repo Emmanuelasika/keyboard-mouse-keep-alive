@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Windows 11 Won&#x27;t Sleep or Wakes Up by Itself | WakePair</title>
+<meta name="description" content="Use powercfg to find apps keeping Windows 11 awake, check what woke your PC last and catch scheduled wake timers before they expire.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wakepair.pages.dev/guides/powercfg-sleep-diagnostics/"><link rel="icon" href="/icon.svg">
+<meta property="og:url" content="https://wakepair.pages.dev/guides/powercfg-sleep-diagnostics/"><meta property="og:type" content="article">
+<meta property="og:title" content="Why Windows 11 Won&#x27;t Sleep or Wakes Up by Itself"><meta property="og:site_name" content="WakePair">
+<meta property="og:description" content="Use powercfg to find apps keeping Windows 11 awake, check what woke your PC last and catch scheduled wake timers before they expire."><meta property="og:image" content="https://wakepair.pages.dev/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/guides/library.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "name": "Why Windows 11 Won't Sleep or Wakes Up by Itself", "url": "https://wakepair.pages.dev/guides/powercfg-sleep-diagnostics/", "description": "Use powercfg to find apps keeping Windows 11 awake, check what woke your PC last and catch scheduled wake timers before they expire.", "image": "https://wakepair.pages.dev/social.png", "inLanguage": "en", "headline": "Why Windows 11 won't sleep or wakes up by itself", "author": {"@type": "Organization", "name": "WakePair", "url": "https://wakepair.pages.dev/"}, "mainEntityOfPage": "https://wakepair.pages.dev/guides/powercfg-sleep-diagnostics/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WakePair", "item": "https://wakepair.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://wakepair.pages.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "Why Windows 11 Won't Sleep or Wakes Up by Itself", "item": "https://wakepair.pages.dev/guides/powercfg-sleep-diagnostics/"}]}]}</script><script defer src="/guides/library.js"></script>
+</head><body id="top" class="library"><a class="skip" href="#content">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="34" height="34" alt="">WakePair</a>
+      <a class="desktop" href="/#timers">How it works</a>
+      <a class="desktop" href="/#devices">Compatibility</a>
+      <a href="/guides/">Guides</a>
+      <a class="desktop" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+      <a href="/#get" class="nav-cta">Download</a>
+    </nav>
+  </header>
+
+  <main id="content"><div class="wrap"><div class="bread"><a href="/guides/">Guides</a> / Windows 11</div>
+    <div class="reader"><div class="copy"><h1>Why Windows 11 won&#x27;t sleep or wakes up by itself</h1><div class="lead"><p>If your PC stays awake past its sleep deadline, run <code>powercfg /requests</code> while the problem is happening. If it sleeps and then wakes unexpectedly, run <code>powercfg /lastwake</code> as soon as you notice. For a PC that wakes at the same time most nights, check <code>powercfg /waketimers</code> <strong>before</strong> bed. A timer that already fired may be gone by morning.</p></div>
+
+<h2 id="check-which-timer-you-re-watching">Check which timer you're watching</h2>
+<p>Open <strong>Settings &gt; System &gt; Power &amp; battery &gt; Screen, sleep &amp; hibernate timeouts</strong>. Find the sleep interval for the power source you're using. A laptop may have different values on battery and when plugged in. If the applicable sleep interval says <strong>Never</strong>, there's no automatic sleep deadline to miss.</p>
+<p>Windows has <a href="https://support.microsoft.com/en-us/windows/experience/power-battery/power-settings-in-windows-11">separate settings for the screen and system sleep</a>. If the screen turns off after five minutes and sleep is set for thirty, a dark screen at minute six tells you little about whether the PC will sleep.</p>
+<p>Search Start for <strong>Command Prompt</strong> and choose <strong>Run as administrator</strong> on your own PC. The following commands only read information. <a href="https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options">Microsoft's powercfg reference</a> describes what each can report.</p>
+<h2 id="if-windows-stays-awake-past-the-deadline">If Windows stays awake past the deadline</h2>
+<p>Leave your usual apps running and enter this command.</p>
+<pre><code class="language-cmd">powercfg /requests
+</code></pre>
+<p>Look under <code>SYSTEM</code> for an app, service or driver asking Windows to stay awake. A <code>DISPLAY</code> entry concerns the screen. Check whether the same name also appears under <code>SYSTEM</code>. Microsoft explains how <a href="https://learn.microsoft.com/en-us/windows/win32/power/system-sleep-criteria">the two idle timers work</a>.</p>
+<p>Try to make one entry disappear and reappear.</p>
+<ol>
+<li>Note the name and any reason shown. If an audio driver mentions a stream, start with the app playing sound.</li>
+<li>Pause playback and run the command again. If the entry disappears, resume playback and check whether it returns.</li>
+<li>Pause again and leave the PC untouched for the full sleep interval. Count from your last input, including pressing Enter. Keep the charger and other apps as they were.</li>
+</ol>
+<p>If the entry follows playback and the PC sleeps with playback paused, you've connected the symptom to a specific activity. If every category says <code>None</code>, you know only that Windows showed no active request at that moment. Input can still restart the idle countdown.</p>
+<p><strong>Using WakePair?</strong> While either timer has time left, WakePair asks Windows to keep the system awake. The screen can still turn off. Stop both timers for the comparison or quit from the tray. Closing the window leaves the app running, and typing the command can restart an expired keyboard timer that's still enabled.</p>
+<h2 id="if-the-pc-wakes-on-its-own">If the PC wakes on its own</h2>
+<p>Run this before another sleep and wake cycle replaces the event you're investigating.</p>
+<pre><code class="language-cmd">powercfg /lastwake
+</code></pre>
+<p>If Windows names a device, record its name. If the result is blank or ambiguous, leave the cause open. These two checks give you candidates for the next test.</p>
+<div aria-label="Scrollable data table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it shows</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>powercfg /devicequery wake_armed</code></td>
+<td>Devices currently allowed to wake the PC</td>
+<td>Compare the names with the last wake source. A device can appear here every night without causing a wake.</td>
+</tr>
+<tr>
+<td><code>powercfg /waketimers</code></td>
+<td>Active timers that can wake the PC when timer wakes are enabled</td>
+<td>Note the scheduled time and any task name before putting the PC to sleep.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, suppose the PC regularly wakes around 2 a.m. Check for a timer due around then before bed. If you see the PC wake, check <code>/lastwake</code> immediately and compare the result with your notes. If you wake the PC yourself at breakfast, Windows may report your own keypress instead.</p>
+<p>If the last wake points to an external mouse, try one sleep cycle with that mouse switched off and another with it on, keeping the rest of the setup the same. A repeatable difference gives you a reason to investigate that mouse without disabling wake for every USB device.</p>
+
+    <div class="actions"><a href="/#get">Get WakePair</a><a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/blob/main/docs/guides/powercfg-sleep-diagnostics.md">Read on GitHub ↗</a></div></div><aside><b>On this page</b><a href="#check-which-timer-you-re-watching">Check which timer you&#x27;re watching</a><a href="#if-windows-stays-awake-past-the-deadline">If Windows stays awake past the deadline</a><a href="#if-the-pc-wakes-on-its-own">If the PC wakes on its own</a><a class="all" href="/guides/">All guides ↗</a></aside></div>
+    <section class="next"><h2>Related guides</h2><div class="grid"><a class="topic" href="/guides/windows-11-sleep-settings/"><b>How to Change the Sleep Timeout in Windows 11</b><span>Set separate Windows 11 sleep and screen timeouts for battery and plugged-in use. Try a quick test to find out why your screen goes dark early.</span></a><a class="topic" href="/guides/powertoys-awake/"><b>How to set a PowerToys Awake timer on Windows 11</b><span>Set a PowerToys Awake timer, check what happens when you lock Windows, and choose between a fixed deadline and timers that restart as you type.</span></a><a class="topic" href="/guides/windows-bluetooth-disconnects/"><b>Bluetooth Mouse and Keyboard Keep Disconnecting on Windows 11</b><span>Find out why your Bluetooth mouse and keyboard cut out mid-use on Windows 11. Test for interference, check adapter power settings and roll back a driver.</span></a></div></section></div></main><footer>
+    <div class="wrap">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="32" height="32" alt="">WakePair</a>
+      <a href="/#get">Downloads</a><a href="/guides/">Guides</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/issues">Report an issue</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+    </div>
+  </footer>
+</body></html>

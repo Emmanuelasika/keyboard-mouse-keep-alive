@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use WakePair on Mac | WakePair</title>
+<meta name="description" content="Install the universal Mac app, set keyboard and mouse idle limits in the menu bar, and check a compatible Bluetooth accessory’s battery.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wakepair.pages.dev/guides/wakepair-mac/"><link rel="icon" href="/icon.svg">
+<meta property="og:url" content="https://wakepair.pages.dev/guides/wakepair-mac/"><meta property="og:type" content="article">
+<meta property="og:title" content="How to use WakePair on Mac"><meta property="og:site_name" content="WakePair">
+<meta property="og:description" content="Install the universal Mac app, set keyboard and mouse idle limits in the menu bar, and check a compatible Bluetooth accessory’s battery."><meta property="og:image" content="https://wakepair.pages.dev/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/guides/library.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "name": "How to use WakePair on Mac", "url": "https://wakepair.pages.dev/guides/wakepair-mac/", "description": "Install the universal Mac app, set keyboard and mouse idle limits in the menu bar, and check a compatible Bluetooth accessory’s battery.", "image": "https://wakepair.pages.dev/macos.png", "inLanguage": "en", "headline": "How to use WakePair in the Mac menu bar", "author": {"@type": "Organization", "name": "WakePair", "url": "https://wakepair.pages.dev/"}, "mainEntityOfPage": "https://wakepair.pages.dev/guides/wakepair-mac/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WakePair", "item": "https://wakepair.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://wakepair.pages.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to use WakePair on Mac", "item": "https://wakepair.pages.dev/guides/wakepair-mac/"}]}]}</script><script defer src="/guides/library.js"></script>
+</head><body id="top" class="library"><a class="skip" href="#content">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="34" height="34" alt="">WakePair</a>
+      <a class="desktop" href="/#timers">How it works</a>
+      <a class="desktop" href="/#devices">Compatibility</a>
+      <a href="/guides/">Guides</a>
+      <a class="desktop" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+      <a href="/#get" class="nav-cta">Download</a>
+    </nav>
+  </header>
+
+  <main id="content"><div class="wrap"><div class="bread"><a href="/guides/">Guides</a> / Mac</div>
+    <div class="reader"><div class="copy"><h1>How to use WakePair in the Mac menu bar</h1><div class="lead"><p>Set the keyboard and mouse timers independently, then click <strong>Start</strong> on either card. While a timer counts down, WakePair asks macOS to prevent automatic system sleep. Closing the control window leaves WakePair running in the menu bar.</p></div>
+
+<p><img alt="Mac controls with the keyboard timer running and the mouse timer stopped" loading="lazy" src="/macos.png"/></p>
+<h2 id="install-wakepair-from-the-disk-image">Install WakePair from the disk image</h2>
+<p>Download <strong>WakePair.dmg</strong> from <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest">GitHub Releases</a>. The same disk image supports Intel and Apple silicon Macs on macOS 13 or later. Open the image, drag WakePair to <strong>Applications</strong>, eject the image and open the copy in Applications.</p>
+<p>The build has an ad hoc signature and no Apple notarization. macOS may block it. Read <a href="https://support.apple.com/en-us/102445">Apple’s explanation of downloaded app warnings</a> before deciding whether to proceed. If the file’s source is unclear, stop. The menu bar controls use Liquid Glass on macOS 26 with a frosted material style on earlier supported versions.</p>
+<h2 id="use-one-timer-or-both">Use one timer or both</h2>
+<p>For a long reading session, enter <strong>00 h 45 m 00 s</strong> on the keyboard card and click <strong>Start</strong>. Leave the mouse stopped if you want to scroll without extending your session. Typing resets the keyboard countdown. Moving the pointer alone does not reset that card.</p>
+<p>For a second session, start the mouse card with <strong>00 h 10 m 00 s</strong>. A trackpad movement near the end of the reading period can now extend the time your Mac stays awake. The two countdowns run together. Their durations do not add up.</p>
+<p>When a countdown reaches zero, the card shows <strong>Waiting for input</strong>. The next matching input restarts it. To edit a running timer, change its fields and click <strong>Apply</strong>. Use <strong>Stop</strong> to disable it. If the window is closed, click the keyboard icon in the menu bar and select <strong>Open WakePair</strong>.</p>
+<h2 id="check-a-bluetooth-battery">Check a Bluetooth battery</h2>
+<ol>
+<li>Connect the accessory in macOS Bluetooth settings.</li>
+<li>Click <strong>Find batteries</strong> in WakePair. Bluetooth access is optional and is used for this feature.</li>
+<li>Select the corresponding battery source on the relevant card, then start the timer. A supported device can report a percentage about every 30 seconds.</li>
+</ol>
+<p>An empty list can simply mean the accessory does not expose a compatible battery service to the app. On Mac, the battery selector controls which device receives the request. The keyboard timer still includes the built-in keyboard, and the mouse timer includes trackpad input.</p>
+<h2 id="finish-the-session">Finish the session</h2>
+<p>Use <strong>Quit WakePair</strong> in the menu bar when you finish. If the display went dark during a session, review your Mac’s Lock Screen settings. The sleep request concerns the system. It does not force the screen to remain lit or override closing the laptop lid.</p>
+
+    <div class="actions"><a href="/#get">Get WakePair</a><a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/blob/main/docs/guides/wakepair-mac.md">Read on GitHub ↗</a></div></div><aside><b>On this page</b><a href="#install-wakepair-from-the-disk-image">Install WakePair from the disk image</a><a href="#use-one-timer-or-both">Use one timer or both</a><a href="#check-a-bluetooth-battery">Check a Bluetooth battery</a><a href="#finish-the-session">Finish the session</a><a class="all" href="/guides/">All guides ↗</a></aside></div>
+    <section class="next"><h2>Related guides</h2><div class="grid"><a class="topic" href="/guides/mac-sleep-settings/"><b>How to Keep a Mac Awake With the Screen Off</b><span>Set sleep and display timeouts on a plugged-in MacBook or desktop Mac, then check whether work continues while the screen is locked.</span></a><a class="topic" href="/guides/idle-timer-calculator/"><b>Keyboard and mouse idle timer calculator</b><span>Calculate when two idle timers expire and how a new keypress or movement changes the time your computer can return to normal sleep settings.</span></a><a class="topic" href="/guides/bluetooth-battery-level/"><b>Check Bluetooth Keyboard and Mouse Battery on Windows and Mac</b><span>Find your keyboard or mouse battery level on Windows 11 and Mac. Check why a percentage is missing and how to tell if a USB receiver is in use.</span></a></div></section></div></main><footer>
+    <div class="wrap">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="32" height="32" alt="">WakePair</a>
+      <a href="/#get">Downloads</a><a href="/guides/">Guides</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/issues">Report an issue</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+    </div>
+  </footer>
+</body></html>

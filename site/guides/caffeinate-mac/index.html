@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Keep Your Mac Awake With the caffeinate Command | WakePair</title>
+<meta name="description" content="Use caffeinate in Terminal to keep your Mac awake for an hour or until a job finishes. Check the sleep request and stop it without interrupting the job.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wakepair.pages.dev/guides/caffeinate-mac/"><link rel="icon" href="/icon.svg">
+<meta property="og:url" content="https://wakepair.pages.dev/guides/caffeinate-mac/"><meta property="og:type" content="article">
+<meta property="og:title" content="How to Keep Your Mac Awake With the caffeinate Command"><meta property="og:site_name" content="WakePair">
+<meta property="og:description" content="Use caffeinate in Terminal to keep your Mac awake for an hour or until a job finishes. Check the sleep request and stop it without interrupting the job."><meta property="og:image" content="https://wakepair.pages.dev/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/guides/library.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "name": "How to Keep Your Mac Awake With the caffeinate Command", "url": "https://wakepair.pages.dev/guides/caffeinate-mac/", "description": "Use caffeinate in Terminal to keep your Mac awake for an hour or until a job finishes. Check the sleep request and stop it without interrupting the job.", "image": "https://wakepair.pages.dev/social.png", "inLanguage": "en", "headline": "How to keep your Mac awake with the caffeinate command", "author": {"@type": "Organization", "name": "WakePair", "url": "https://wakepair.pages.dev/"}, "mainEntityOfPage": "https://wakepair.pages.dev/guides/caffeinate-mac/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WakePair", "item": "https://wakepair.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://wakepair.pages.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Keep Your Mac Awake With the caffeinate Command", "item": "https://wakepair.pages.dev/guides/caffeinate-mac/"}]}]}</script><script defer src="/guides/library.js"></script>
+</head><body id="top" class="library"><a class="skip" href="#content">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="34" height="34" alt="">WakePair</a>
+      <a class="desktop" href="/#timers">How it works</a>
+      <a class="desktop" href="/#devices">Compatibility</a>
+      <a href="/guides/">Guides</a>
+      <a class="desktop" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+      <a href="/#get" class="nav-cta">Download</a>
+    </nav>
+  </header>
+
+  <main id="content"><div class="wrap"><div class="bread"><a href="/guides/">Guides</a> / Mac</div>
+    <div class="reader"><div class="copy"><h1>How to keep your Mac awake with the caffeinate command</h1><div class="lead"><p>Open Terminal, type <code>caffeinate -i -t 3600</code>, and press Return to keep your Mac awake for one hour. The display can still turn off. To keep the screen on too, use <code>caffeinate -di -t 3600</code>. Press <strong>Control-C</strong> in that same tab to end either timer early.</p></div>
+
+<h2 id="set-a-timer-for-a-download-or-presentation">Set a timer for a download or presentation</h2>
+<p>Press Command-Space, type <strong>Terminal</strong>, and press Return. Pick one command from the table and leave its tab open. A blank line with no countdown is normal. The command prompt returns when the session ends.</p>
+<div aria-label="Scrollable data table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>What you need</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read a recipe on screen for 20 minutes</td>
+<td><code>caffeinate -di -t 1200</code></td>
+</tr>
+<tr>
+<td>Give a browser download 45 minutes to finish</td>
+<td><code>caffeinate -i -t 2700</code></td>
+</tr>
+<tr>
+<td>Show slides for 90 minutes</td>
+<td><code>caffeinate -di -t 5400</code></td>
+</tr>
+<tr>
+<td>Keep the Mac awake until you stop the session yourself</td>
+<td><code>caffeinate -i</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>-i</code> option prevents idle system sleep. Adding <code>-d</code> also prevents idle display sleep. The <code>-t</code> option takes <strong>seconds</strong>, so multiply minutes by 60. Typing or moving the pointer won’t restart the clock. <a href="https://github.com/apple-oss-distributions/PowerManagement/blob/main/caffeinate/caffeinate.8">Apple’s caffeinate manual</a> describes each option.</p>
+<p>For a long download, plug the MacBook in and leave the lid open. <a href="https://developer.apple.com/documentation/iokit/kiopmassertiontypepreventuseridlesystemsleep">Apple’s notes on idle sleep</a> explain why closing the lid, choosing Sleep, or running low on battery can still put the Mac to sleep.</p>
+<h2 id="have-the-session-end-when-a-command-finishes">Have the session end when a command finishes</h2>
+<p>If you’re starting a task in Terminal and don’t know how long it will take, put <code>caffeinate -i</code> before the command. Here’s a harmless practice run.</p>
+<pre><code class="language-sh">caffeinate -i sleep 30
+</code></pre>
+<p>The <code>sleep</code> command just waits 30 seconds. Your Mac stays awake while it waits. When the command exits, macOS releases the sleep request.</p>
+<p>For a practical example, this checks a ZIP archive for errors without extracting its contents. Substitute the name of a ZIP file you have in Downloads.</p>
+<pre><code class="language-sh">caffeinate -i unzip -t "$HOME/Downloads/Photos.zip"
+</code></pre>
+<p>Here, <code>-t</code> comes <strong>after</strong> <code>unzip</code>, so it tells that program to test the archive. Leave the timer off <code>caffeinate</code> when you want the whole job covered. Read the result before assuming the test passed. Even a failed command releases the request when it exits.</p>
+<p><strong>Control-C can interrupt the task itself</strong> when you start it this way. <a href="https://support.apple.com/guide/terminal/apdb66b5242-0d18-49fc-9c47-a2498b7c91d5/mac">Apple’s Terminal guide</a> explains how the shortcut affects the running command.</p>
+<h2 id="watch-a-job-that-s-already-running">Watch a job that’s already running</h2>
+<p>To leave a job alone while controlling its sleep request separately, open another Terminal tab. Find the job in Activity Monitor and read its process ID (PID). If the PID is <code>4567</code>, run this in the new tab, replacing the number with yours.</p>
+<pre><code class="language-sh">caffeinate -i -w 4567
+</code></pre>
+<p>The <code>-w</code> option waits for that process to exit. You can press Control-C in the <strong>watching tab</strong> to stop waiting while the original job continues. Choose a process that ends with the task. A browser can stay open for days after a download finishes, so a timer usually makes more sense there.</p>
+<h2 id="check-that-the-request-went-away">Check that the request went away</h2>
+<ol>
+<li>In one Terminal tab, run <code>caffeinate -i -t 120</code>.</li>
+<li>In a second tab, run <code>pmset -g assertions</code>. Look for a line containing <code>caffeinate</code> and <code>PreventUserIdleSystemSleep</code>. Note the PID on that line.</li>
+<li>Press Control-C in the first tab or wait two minutes. Run the check again in the second tab. The entry for that PID should be gone.</li>
+</ol>
+<p><a href="https://github.com/apple-oss-distributions/PowerManagement/blob/main/pmset/pmset.1">Apple’s pmset manual</a> explains how to see which processes are requesting power changes. Other apps may still have requests, so the Mac can stay awake after your timer ends.</p>
+<p>If you want a countdown that restarts with each keystroke or pointer movement, WakePair offers separate keyboard and mouse idle timers. On Mac, either timer with time remaining requests protection from idle system sleep. The display can still turn off.</p>
+
+    <div class="actions"><a href="/#get">Get WakePair</a><a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/blob/main/docs/guides/caffeinate-mac.md">Read on GitHub ↗</a></div></div><aside><b>On this page</b><a href="#set-a-timer-for-a-download-or-presentation">Set a timer for a download or presentation</a><a href="#have-the-session-end-when-a-command-finishes">Have the session end when a command finishes</a><a href="#watch-a-job-that-s-already-running">Watch a job that’s already running</a><a href="#check-that-the-request-went-away">Check that the request went away</a><a class="all" href="/guides/">All guides ↗</a></aside></div>
+    <section class="next"><h2>Related guides</h2><div class="grid"><a class="topic" href="/guides/mac-sleep-settings/"><b>How to Keep a Mac Awake With the Screen Off</b><span>Set sleep and display timeouts on a plugged-in MacBook or desktop Mac, then check whether work continues while the screen is locked.</span></a><a class="topic" href="/guides/keep-downloads-running/"><b>Keep Downloads Running Overnight With the Screen Off</b><span>Set up Windows 11 or a Mac for overnight downloads, estimate the time needed, test progress with the screen off and verify the finished files.</span></a><a class="topic" href="/guides/wakepair-mac/"><b>How to use WakePair on Mac</b><span>Install the universal Mac app, set keyboard and mouse idle limits in the menu bar, and check a compatible Bluetooth accessory’s battery.</span></a></div></section></div></main><footer>
+    <div class="wrap">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="32" height="32" alt="">WakePair</a>
+      <a href="/#get">Downloads</a><a href="/guides/">Guides</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/issues">Report an issue</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+    </div>
+  </footer>
+</body></html>

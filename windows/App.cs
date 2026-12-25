@@ -18,7 +18,7 @@ using System.Windows.Threading;
 [assembly:AssemblyTitle("WakePair")]
 [assembly:AssemblyDescription("Keyboard and Mouse Keep Alive")]
 [assembly:AssemblyProduct("WakePair")]
-[assembly:AssemblyVersion("1.1.0.0")]
+[assembly:AssemblyVersion("1.2.0.0")]
 internal sealed class Dashboard {
     internal readonly Engine Engine;
     internal readonly Border Root;
@@ -32,9 +32,9 @@ internal sealed class Dashboard {
         try{return Convert.ToString(Registry.GetValue(key,name,fallback)??fallback);}catch{return fallback;}
     }
     internal T Find<T>(string name) where T:class{return Root.FindName(name) as T;}
-    internal void Save(string name,string value) {
-        if(preview)return;
-        try{Registry.SetValue(Key,name,value);}catch{Find<TextBlock>("Power").Text="Settings unavailable";}
+    internal bool Save(string name,string value) {
+        if(preview)return true;
+        try{Registry.SetValue(Key,name,value);return true;}catch{Find<TextBlock>("Power").Text="Settings unavailable";return false;}
     }
     static LinearGradientBrush Satin(double angle,params string[] colors) {
         var grad=new LinearGradientBrush(Colors.White,Colors.Black,angle);
@@ -43,8 +43,32 @@ internal sealed class Dashboard {
         grad.Freeze();
         return grad;
     }
+    [System.Runtime.InteropServices.DllImport("dwmapi.dll")]
+    static extern int DwmSetWindowAttribute(IntPtr hwnd,int attribute,ref int value,int size);
+    IntPtr frame;
+    internal void AttachFrame(Window window){
+        window.SourceInitialized+=(s,e)=>{
+            frame=new System.Windows.Interop.WindowInteropHelper(window).Handle;
+            SyncFrame();
+        };
+        window.Closed+=(s,e)=>frame=IntPtr.Zero;
+    }
+    void SyncFrame(){
+        if(frame==IntPtr.Zero || SystemParameters.HighContrast)return;
+        // Keep native caption buttons and dragging. Windows 11 accepts per-window COLORREF values.
+        int mode=dark?1:0;
+        int border=dark?0x55514E:0xBFBAB6;
+        int caption=dark?0x22201F:0xE9E6E4;
+        int text=dark?0xFBFAFA:0x1C1919;
+        DwmSetWindowAttribute(frame,20,ref mode,4);
+        DwmSetWindowAttribute(frame,34,ref border,4);
+        DwmSetWindowAttribute(frame,35,ref caption,4);
+        DwmSetWindowAttribute(frame,36,ref text,4);
+    }
     internal void Theme(bool night){
+
         dark=night;
+        SyncFrame();
         var r=Root.Resources;
         r["Base"]=dark?
             Satin(38,"#1E1F22","#111115","#45474D","#26272D","#0C0D10","#36383F","#17191E"):
@@ -65,6 +89,8 @@ internal sealed class Dashboard {
         r["Line"]=Paint(dark?"#26FFFFFF":"#1E20222B");
         r["Faint"]=dark?Satin(90,"#414247","#676971"):Satin(90,"#A6A9B1","#C7C9D0");
         r["Link"]=r["Ink"];
+        r["Paper"]=Paint(dark?"#222328":"#FCFCFD");
+        r["MenuGlass"]=dark?Satin(78,"#FC414248","#FC222328","#FC303136"):Satin(78,"#FCFFFFFF","#FCF1F2F5","#FCFAFAFC");
     }
     internal Dashboard(Engine engine,bool sample){
         Engine=engine;preview=sample;
@@ -86,11 +112,20 @@ internal sealed class Dashboard {
             }catch{startup.IsChecked=!startup.IsChecked;MessageBox.Show("Could not change your sign-in preference.","WakePair");}
         };
         Find<Button>("Help").Click+=(s,e)=>MessageBox.Show(
-            "Set hours, minutes and seconds, then start either timer. Stop to edit. While a timer has time left, WakePair asks Windows to keep the computer awake. The screen may still turn off.\n\n"+
-            "Each type of input restarts its own timer, even after expiry. Choose a specific Bluetooth LE device under its heading to limit resets to that device and request its battery level every 30 seconds.\n\n"+
+            "Click a time field to type, or use the up and down arrows. Apply or Enter saves the duration and restarts a running timer. Escape cancels edits. Start also saves your changes. Enabled timers restart when WakePair opens. While a timer has time left, WakePair asks Windows to keep the computer awake. The screen may still turn off.\n\n"+
+            "Each type of input restarts its own timer, even after expiry. Use the device list to limit resets to a specific input. WakePair requests battery levels from selected Bluetooth LE devices every 30 seconds.\n\n"+
             "Optional pointer movement is local to Windows. It can affect idle status. Neither method guarantees that an accessory will stay awake. Test the first key or mouse movement after a long break.\n\n"+
             "Closing the window keeps the app in the system tray. Right-click the tray icon to quit.","How WakePair works");
+        if(!sample)foreach(var d in engine.Devices)
+            if(Read(Key,d.Name+"Enabled","0")=="1")d.Start(Engine.Now);
         Engine.Update=Update;Update();
+    }
+    internal void StopAll(){
+        foreach(var d in Engine.Devices){
+            d.Enabled=false;
+            Save(d.Name+"Enabled","0");
+        }
+        Engine.Tick();
     }
     internal void Update(){
         foreach(var c in cards)c.Draw();
@@ -104,7 +139,9 @@ internal sealed class Dashboard {
         readonly Border box;
         readonly TextBlock name,state,sub;
         readonly TextBox[] fields=new TextBox[3];
-        readonly Button start,source;
+        readonly Button start,source,apply;
+        long savedUntil;
+        bool saved;
 
         T F<T>(string id) where T:class{return box.FindName(id) as T;}
         internal Card(Dashboard dashboard,Channel device,bool preview){
@@ -122,79 +159,136 @@ internal sealed class Dashboard {
             start=F<Button>("Start");source=F<Button>("Source");
             int secs;
             if(!preview && int.TryParse(Read(Key,d.Name+"Seconds","18000"),out secs) && secs>=1 && secs<=359999)d.Seconds=secs;
-            if(!preview)d.Address=Read(Key,d.Name+"Source","").ToUpperInvariant();
-            if(d.Address.Length!=12)d.Address="";
-            int[] parts={d.Seconds/3600,d.Seconds%3600/60,d.Seconds%60};
-            for(int i=0;i<3;i++){
-                var input=new TextBox{Text=parts[i].ToString("00"),Width=32,MaxLength=2,FontSize=17,FontWeight=FontWeights.SemiBold,
-                    VerticalContentAlignment=VerticalAlignment.Center,TextAlignment=TextAlignment.Center,Padding=new Thickness(0),Background=Brushes.Transparent,BorderThickness=new Thickness(0)};
-                input.SetResourceReference(TextBox.ForegroundProperty,"Ink");
-                input.SetResourceReference(TextBox.CaretBrushProperty,"Ink");
+            if(!preview){
+                string id=Read(Key,d.Name+"Source","").ToUpperInvariant();
+                if(DeviceWindow.IsSourceId(id))d.Address=id;
+            }
+            apply=F<Button>("Apply");
+            AutomationProperties.SetName(apply,"Apply "+d.Name+" duration");
+            apply.ToolTip="Save the duration and restart this timer if running (Enter)";
+            fields[0]=F<TextBox>("Hours");fields[1]=F<TextBox>("Minutes");fields[2]=F<TextBox>("Seconds");
+            Restore();
+            for(int i=0;i<fields.Length;i++){
+                var input=fields[i];
+                int max=i==0?99:59;
                 AutomationProperties.SetName(input,d.Name+" "+new[]{"hours","minutes","seconds"}[i]);
-                var frame=new Border{Margin=new Thickness(7,0,0,0),Padding=new Thickness(6,5,10,5),CornerRadius=new CornerRadius(10),Height=39};
-                frame.SetResourceReference(Border.BackgroundProperty,"Inset");
-                frame.BorderThickness=new Thickness(1);
-                frame.SetResourceReference(Border.BorderBrushProperty,"Bevel");
-                frame.Cursor=Cursors.IBeam;
-                var inner=new StackPanel{Orientation=Orientation.Horizontal};
-                var unit=new TextBlock{Text=new[]{"h","m","s"}[i],VerticalAlignment=VerticalAlignment.Center,FontSize=13};
-                unit.SetResourceReference(TextBlock.ForegroundProperty,"Dim");
-                inner.Children.Add(input);inner.Children.Add(unit);frame.Child=inner;
-                F<StackPanel>("Fields").Children.Add(frame);fields[i]=input;
+                input.ToolTip="Type 0–"+max+" or use ↑ and ↓. Enter to apply, Esc to cancel.";
                 input.GotKeyboardFocus+=(s,e)=>input.SelectAll();
-                input.PreviewMouseLeftButtonDown+=(s,e)=>{if(!input.IsKeyboardFocusWithin){input.Focus();e.Handled=true;}};
-                input.PreviewTextInput+=(s,e)=>e.Handled=e.Text.Any(x=>x<'0'||x>'9');
-                input.LostFocus+=(s,e)=>{int num;if(int.TryParse(input.Text,out num))input.Text=num.ToString("00");};
-                input.TextChanged+=(s,e)=>Draw();
-                input.KeyDown+=(s,e)=>{if(e.Key==System.Windows.Input.Key.Enter && start.IsEnabled)Switch();};
-                frame.MouseLeftButtonDown+=(s,e)=>{if(!d.Enabled)input.Focus();};
+                input.PreviewMouseLeftButtonDown+=(s,e)=>{input.Focus();input.SelectAll();e.Handled=true;};
+                input.PreviewTextInput+=(s,e)=>e.Handled=!Digits(e.Text);
+                DataObject.AddPastingHandler(input,(s,e)=>{
+                    var text=e.DataObject.GetData(DataFormats.UnicodeText) as string;
+                    if(!Digits(text) || input.Text.Length-input.SelectionLength+text.Length>2)e.CancelCommand();
+                });
+                input.TextChanged+=(s,e)=>{savedUntil=0;Draw();};
+                input.PreviewKeyDown+=(s,e)=>{
+                    switch(e.Key){
+                        case System.Windows.Input.Key.Enter: Apply();break;
+                        case System.Windows.Input.Key.Escape: Restore();break;
+                        case System.Windows.Input.Key.Up:
+                        case System.Windows.Input.Key.Down:
+                            int n;int.TryParse(input.Text,out n);
+                            input.Text=Math.Min(max,Math.Max(0,n+(e.Key==System.Windows.Input.Key.Up?1:-1))).ToString("00");
+                            break;
+                        default:return;
+                    }
+                    input.SelectAll();e.Handled=true;
+                };
             }
             source.Click+=(s,e)=>Pick();
+            source.ContextMenuOpening+=(s,e)=>{e.Handled=true;Pick();};
             start.Click+=(s,e)=>Switch();
-            source.ToolTip="Select an input source. Choosing a Bluetooth LE device enables battery checks.";
+            apply.Click+=(s,e)=>Apply();
         }
+        static bool Digits(string text){return !string.IsNullOrEmpty(text) && text.Length<=2 && text.All(x=>x>='0'&&x<='9');}
         string Generic { get{return d.Type==1?"Any keyboard":"Any mouse or trackpad";} }
-        void Pick(){
-            var menu=new ContextMenu();
-            Action<string,string> add=(title,id)=>{
-                var item=new MenuItem{Header=new TextBlock{Text=title},IsChecked=d.Address==id};
-                item.Click+=(s,e)=>{d.Address=id;app.Save(d.Name+"Source",id);d.Reply="";if(d.Enabled)d.Start(Engine.Now);Draw();};
+        string Label(string id){
+            if(id=="")return Generic;
+            var feed=app.Engine.Inputs;
+            string label;
+            if(feed!=null && feed.Sources[d.Type].Contains(id) && feed.Labels.TryGetValue(id,out label))return label;
+            return "Saved "+d.Name.ToLowerInvariant()+" · unavailable";
+        }
+        ContextMenu BuildMenu(){
+            var menu=new ContextMenu{Style=(Style)app.Root.FindResource("Picker"),HorizontalOffset=-12};
+            foreach(var key in new[]{"MenuGlass","Edge","Ink","Dim","Inset","Action","ActionText"})
+                menu.Resources[key]=app.Root.FindResource(key);
+            var style=(Style)app.Root.FindResource("Choice");
+            Action<string> add=id=>{
+                var item=new MenuItem{Style=style,Header=Label(id),Tag=id,IsChecked=d.Address==id};
+                item.Click+=(s,e)=>{
+                    if(d.Address==id)return;
+                    d.Address=id;app.Save(d.Name+"Source",id);d.Reply="";savedUntil=0;
+                    if(d.Enabled)d.Start(Engine.Now);
+                    Draw();
+                };
                 menu.Items.Add(item);
             };
-            add(Generic,"");
-            menu.Items.Add(new Separator());
+            add("");
             var feed=app.Engine.Inputs;
-            if(feed!=null)foreach(var id in feed.Sources[d.Type].OrderBy(x=>x)){
-                string label;if(app.Engine.Names.TryGetValue(id,out label))add(label+"   ·   BLE",id);
-            }
-            var refresh=new MenuItem{Header="Refresh Bluetooth devices"};
+            if(feed!=null)foreach(var id in feed.Sources[d.Type].OrderBy(Label).ThenBy(x=>x))add(id);
+            if(d.Address!="" && (feed==null || !feed.Sources[d.Type].Contains(d.Address)))
+                menu.Items.Add(new MenuItem{Style=style,Header=Label(d.Address),Tag=d.Address,IsEnabled=false,IsChecked=true});
+            var refresh=new MenuItem{Style=style,Header="Refresh devices"};
             refresh.Click+=(s,e)=>app.Engine.Discover();menu.Items.Add(refresh);
-            menu.PlacementTarget=source;menu.Placement=System.Windows.Controls.Primitives.PlacementMode.Bottom;menu.IsOpen=true;
+            menu.PlacementTarget=source;menu.Placement=System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            return menu;
         }
-        int Limit(){return Channel.Duration(fields[0].Text,fields[1].Text,fields[2].Text);}
-        internal void Switch(){
-            if(d.Enabled)d.Enabled=false;
-            else{
-                int seconds=Limit();if(seconds==0)return;
-                d.Seconds=seconds;
-                app.Save(d.Name+"Seconds",seconds.ToString());
-                d.Start(Engine.Now);
-            }
+        void Pick(){
+            var menu=BuildMenu();
+            source.ContextMenu=menu;
+            menu.IsOpen=true;
+        }
+        int Limit(){
+            return fields.All(x=>Digits(x.Text))?Channel.Duration(fields[0].Text,fields[1].Text,fields[2].Text):0;
+        }
+        void Restore(){
+            fields[0].Text=(d.Seconds/3600).ToString("00");
+            fields[1].Text=(d.Seconds%3600/60).ToString("00");
+            fields[2].Text=(d.Seconds%60).ToString("00");
+        }
+        void Apply(){
+            int seconds=Limit();
+            if(seconds==0)return;
+            d.Seconds=seconds;
+            saved=app.Save(d.Name+"Seconds",seconds.ToString());
+            Restore();
+            savedUntil=Engine.Now+2500;
+            if(d.Enabled)d.Start(Engine.Now);
             app.Engine.Tick();
         }
+        internal void Switch(){
+            if(d.Enabled){
+                d.Enabled=false;
+                savedUntil=0;
+                app.Engine.Tick();
+            }else{
+                if(Limit()==0)return;
+                d.Enabled=true;
+                Apply();
+            }
+            app.Save(d.Name+"Enabled",d.Enabled?"1":"0");
+        }
         internal void Draw(){
-            string label;
-            name.Text=d.Address==""?Generic:app.Engine.Names.TryGetValue(d.Address,out label)?label+"  ·  BLE":"Saved BLE device";
-            int left=d.Left(Engine.Now);
-            bool valid=Limit()>0;
-            state.Text=!d.Enabled?(valid?"Idle limit":"Invalid duration"):left==0?"Waiting for input":Clock(left)+" left";
-            sub.Text=!valid?"Use 00–99 h and 00–59 m/s":!d.Enabled?"Hours, minutes, seconds":left==0?"Input restarts this timer":d.Address==""?"All connections":d.Reply==""?"Checking battery…":d.Reply;
+            name.Text=Label(d.Address);
+            F<System.Windows.Shapes.Path>("BluetoothIcon").Visibility=name.Text.Contains("  ·  Bluetooth")?Visibility.Visible:Visibility.Collapsed;
+            source.ToolTip=name.Text+" · Choose input";
+            AutomationProperties.SetName(source,d.Name+" input, "+name.Text);
+            long now=Engine.Now;
+            int left=d.Left(now),limit=Limit();
+            bool valid=limit>0,dirty=limit!=d.Seconds;
+            state.Text=!d.Enabled?"Idle limit":left==0?"Waiting for input":Clock(left)+" left";
+            var feed=app.Engine.Inputs;
+            sub.Text=!valid?"Enter 00:00:01 to 99:59:59":dirty?(d.Enabled?"Apply to restart this timer":"Apply or start to save"):
+                now<savedUntil?(saved?(d.Enabled?"Saved · timer restarted":"Duration saved"):"Could not save duration"):
+                d.Address!="" && (feed==null || !feed.Sources[d.Type].Contains(d.Address))?"Device unavailable":
+                !d.Enabled?"Click a value to edit":left==0?"Input restarts this timer":d.Address==""?"All connections":
+                !feed.IsBle(d.Address)?"Selected input only":d.Reply==""?"Checking battery…":d.Reply;
+            apply.IsEnabled=valid && (dirty || !saved && savedUntil>0);
             start.Content=d.Enabled?"Stop":"Start";start.IsEnabled=d.Enabled||valid;
             AutomationProperties.SetName(start,start.Content+" "+d.Name);
             start.Background=(Brush)app.Root.FindResource(d.Enabled?"Soft":"Action");
             start.Foreground=(Brush)app.Root.FindResource(d.Enabled?"Ink":"ActionText");
-            foreach(var input in fields)input.IsReadOnly=d.Enabled;
-            F<StackPanel>("Fields").ToolTip=d.Enabled?"Stop the timer to edit its duration.":null;
         }
         static string Clock(int value){return string.Format("{0:00}:{1:00}:{2:00}",value/3600,value%3600/60,value%60);}
     }

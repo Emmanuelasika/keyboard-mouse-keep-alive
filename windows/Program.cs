@@ -25,6 +25,7 @@ internal static class Program {
                         HorizontalScrollBarVisibility=System.Windows.Controls.ScrollBarVisibility.Disabled},
                         MaxHeight=SystemParameters.WorkArea.Height,SizeToContent=SizeToContent.WidthAndHeight,
                         ResizeMode=ResizeMode.CanMinimize,WindowStartupLocation=WindowStartupLocation.CenterScreen};
+                    view.AttachFrame(window);
                     bool quitting=false;
                     Action show=()=>{window.Show();window.WindowState=WindowState.Normal;window.Activate();};
                     Action hide=()=>window.Hide();
@@ -33,7 +34,7 @@ internal static class Program {
                     window.StateChanged+=(s,e)=>{if(window.WindowState==WindowState.Minimized)hide();};
                     app.SessionEnding+=(s,e)=>quitting=true;
                     menu.Items.Add("Open WakePair",null,(s,e)=>show());
-                    menu.Items.Add("Stop both timers",null,(s,e)=>{foreach(var d in engine.Devices)d.Enabled=false;engine.Tick();});
+                    menu.Items.Add("Stop both timers",null,(s,e)=>{view.StopAll();});
                     menu.Items.Add(new Forms.ToolStripSeparator());
                     menu.Items.Add("Quit WakePair",null,(s,e)=>{quitting=true;tray.Visible=false;app.Shutdown();});
                     tray.MouseClick+=(s,e)=>{if(e.Button==Forms.MouseButtons.Left)show();};

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USB 3.0 Interference Causing Wireless Mouse or Keyboard Lag | WakePair</title>
+<meta name="description" content="Mouse stuttering or keyboard dropping letters when you plug in a USB 3.0 drive or hub? Test receiver placement and find a spot that works.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wakepair.pages.dev/guides/usb-3-wireless-interference/"><link rel="icon" href="/icon.svg">
+<meta property="og:url" content="https://wakepair.pages.dev/guides/usb-3-wireless-interference/"><meta property="og:type" content="article">
+<meta property="og:title" content="USB 3.0 Interference Causing Wireless Mouse or Keyboard Lag"><meta property="og:site_name" content="WakePair">
+<meta property="og:description" content="Mouse stuttering or keyboard dropping letters when you plug in a USB 3.0 drive or hub? Test receiver placement and find a spot that works."><meta property="og:image" content="https://wakepair.pages.dev/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/guides/library.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "name": "USB 3.0 Interference Causing Wireless Mouse or Keyboard Lag", "url": "https://wakepair.pages.dev/guides/usb-3-wireless-interference/", "description": "Mouse stuttering or keyboard dropping letters when you plug in a USB 3.0 drive or hub? Test receiver placement and find a spot that works.", "image": "https://wakepair.pages.dev/social.png", "inLanguage": "en", "headline": "Why your wireless mouse or keyboard lags when you plug in a USB 3.0 drive", "author": {"@type": "Organization", "name": "WakePair", "url": "https://wakepair.pages.dev/"}, "mainEntityOfPage": "https://wakepair.pages.dev/guides/usb-3-wireless-interference/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WakePair", "item": "https://wakepair.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://wakepair.pages.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "USB 3.0 Interference Causing Wireless Mouse or Keyboard Lag", "item": "https://wakepair.pages.dev/guides/usb-3-wireless-interference/"}]}]}</script><script defer src="/guides/library.js"></script>
+</head><body id="top" class="library"><a class="skip" href="#content">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="34" height="34" alt="">WakePair</a>
+      <a class="desktop" href="/#timers">How it works</a>
+      <a class="desktop" href="/#devices">Compatibility</a>
+      <a href="/guides/">Guides</a>
+      <a class="desktop" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+      <a href="/#get" class="nav-cta">Download</a>
+    </nav>
+  </header>
+
+  <main id="content"><div class="wrap"><div class="bread"><a href="/guides/">Guides</a> / Keyboard and mouse problems</div>
+    <div class="reader"><div class="copy"><h1>Why your wireless mouse or keyboard lags when you plug in a USB 3.0 drive</h1><div class="lead"><p>A USB 3.0 hard drive, hub or cable can interfere with a nearby 2.4 GHz wireless receiver. If your mouse stutters or your keyboard drops letters, move the receiver away from the USB equipment and closer to your keyboard and mouse. Then put it back in the original spot to see whether the lag returns.</p></div>
+
+<h2 id="why-an-idle-drive-can-still-cause-trouble">Why an idle drive can still cause trouble</h2>
+<p>Noise from a USB 3.0 connection can make it harder for the receiver to pick out a weak radio signal. The noise can come from the connector at either end of the cable or from the cable itself. That explains why a receiver plugged into a separate USB 2.0 port can still have trouble if the drive cable runs right past it.</p>
+<p>It’s worth testing even when the file transfer has finished. In <a href="https://cdrdv2-public.intel.com/841692/usb30radiofrequencyinterference.pdf#page=12">Intel’s USB 3.0 interference study</a>, one mouse showed the same lag with the hard drive connected and idle as it did while the computer was writing to the drive. The result depends on the equipment and its placement.</p>
+<h2 id="test-two-receiver-positions-at-your-desk">Test two receiver positions at your desk</h2>
+<p>First, check how the affected device connects. If you use a small USB receiver, follow the steps below. For a direct Bluetooth connection, move the USB equipment as described in the next section.</p>
+<ol>
+<li><strong>Pick a repeatable task.</strong> Open a blank document on the computer. Type <code>12345 67890</code> a few times at a steady pace. Move the pointer in slow circles. Look for missing digits, text appearing in bursts or a pointer that freezes and jumps. Keep the keyboard and mouse in their usual places.</li>
+<li><strong>Check the drive’s effect.</strong> Before disconnecting a drive, wait for any transfer to finish and safely eject it. Try the task with the drive disconnected, then connect it and repeat. If the problem usually happens during a backup, try the same task while copying a large file from the drive to the computer. Leave the drive connected for the next steps.</li>
+<li><strong>Keep the USB port fixed.</strong> If you have a USB extension cable, plug it into the receiver’s usual port and attach the receiver. Lay the receiver beside the hub or drive cable. Check that you can still reproduce the problem.</li>
+<li><strong>Move only the receiver.</strong> Leave the drive connected. Put the receiver on the desk near the keyboard and mouse, clear of the hub and drive cable. Repeat the same task under the same conditions. If you were copying a file, make sure the copy is still running.</li>
+<li><strong>Move it back.</strong> If the lag disappears on the desk and returns beside the hub, you have a good reason to keep the receiver on the desk.</li>
+</ol>
+<p>Without an extension cable, try a port on the opposite side of the laptop. This changes both the port and the distance, so it’s a useful quick fix even if it leaves the exact cause uncertain. <a href="https://support.logi.com/hc/en-hk/articles/360023414273-Wireless-product-not-working-properly-when-also-using-a-USB-3-0-device">Logitech’s receiver placement advice</a> covers both options.</p>
+<h2 id="what-if-you-use-bluetooth">What if you use Bluetooth?</h2>
+<p>Built-in Bluetooth also uses the 2.4 GHz band. <a href="https://www.msi.com/faq/2813">MSI’s troubleshooting guide</a> explains how nearby USB equipment can affect the computer’s antenna. Leave the computer and input devices where they are. Route the USB cable away from the computer and place the hub farther away, then repeat the typing and pointer test. Keep a spinning hard drive stationary during use.</p>
+<h2 id="if-moving-the-receiver-makes-no-difference">If moving the receiver makes no difference</h2>
+<div aria-label="Scrollable data table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>What you notice</th>
+<th>What to check next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The built-in trackpad or a wired mouse also stutters during a transfer.</td>
+<td>Check whether the whole computer slows down. Compare the same task once the transfer finishes.</td>
+</tr>
+<tr>
+<td>The receiver works directly in the computer but fails through the hub, even at the same desk position.</td>
+<td>Try another hub port or keep the receiver connected directly. The hub connection deserves a separate check.</td>
+</tr>
+<tr>
+<td>Only the first keypress after a long pause goes missing, even with the drive unplugged.</td>
+<td>Repeat with a short pause and a long one. A consistent delay after inactivity points toward device wake behavior.</td>
+</tr>
+</tbody>
+</table></div>
+<p>WakePair can request that the computer stay awake during an active timer. It can’t improve radio reception or recover a keypress that never reached the computer.</p>
+
+    <div class="actions"><a href="/#get">Get WakePair</a><a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/blob/main/docs/guides/usb-3-wireless-interference.md">Read on GitHub ↗</a></div></div><aside><b>On this page</b><a href="#why-an-idle-drive-can-still-cause-trouble">Why an idle drive can still cause trouble</a><a href="#test-two-receiver-positions-at-your-desk">Test two receiver positions at your desk</a><a href="#what-if-you-use-bluetooth">What if you use Bluetooth?</a><a href="#if-moving-the-receiver-makes-no-difference">If moving the receiver makes no difference</a><a class="all" href="/guides/">All guides ↗</a></aside></div>
+    <section class="next"><h2>Related guides</h2><div class="grid"><a class="topic" href="/guides/bluetooth-vs-usb-receiver/"><b>Bluetooth or USB Receiver for Your Keyboard and Mouse?</b><span>Choose Bluetooth or a 2.4 GHz USB receiver, check Logi Bolt and Unifying compatibility, and test which connection catches the first input after a break.</span></a><a class="topic" href="/guides/windows-bluetooth-disconnects/"><b>Bluetooth Mouse and Keyboard Keep Disconnecting on Windows 11</b><span>Find out why your Bluetooth mouse and keyboard cut out mid-use on Windows 11. Test for interference, check adapter power settings and roll back a driver.</span></a><a class="topic" href="/guides/wireless-mouse-sleep-delay/"><b>Wireless mouse stops responding after sitting idle</b><span>Test a missed first click or delayed movement after a pause, then check sleep settings and wake actions for Razer, Corsair and Dell mice.</span></a></div></section></div></main><footer>
+    <div class="wrap">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="32" height="32" alt="">WakePair</a>
+      <a href="/#get">Downloads</a><a href="/guides/">Guides</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/issues">Report an issue</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+    </div>
+  </footer>
+</body></html>

@@ -23,10 +23,84 @@
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
       <Border Name="Surface" CornerRadius="18" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{DynamicResource Edge}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" RenderTransformOrigin=".5,.5"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
       <ControlTemplate.Triggers>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="{DynamicResource Ink}"/></Trigger>
         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".83"/></Trigger>
         <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="0.96" ScaleY="0.96"/></Setter.Value></Setter></Trigger>
         <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".48"/></Trigger>
       </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Duration" TargetType="TextBox">
+    <Setter Property="Width" Value="104"/><Setter Property="Height" Value="44"/>
+    <Setter Property="FontSize" Value="21"/><Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="MaxLength" Value="2"/><Setter Property="TextAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    <Setter Property="CaretBrush" Value="{DynamicResource Ink}"/>
+    <Setter Property="SelectionBrush" Value="{DynamicResource Ink}"/>
+    <Setter Property="SelectionOpacity" Value=".23"/>
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+      <Border x:Name="Well" Background="{DynamicResource Inset}" CornerRadius="13" BorderBrush="{DynamicResource Bevel}" BorderThickness="1.5">
+        <Grid>
+          <ScrollViewer x:Name="PART_ContentHost" Margin="0,0,26,0" Focusable="False"/>
+          <TextBlock Text="{TemplateBinding Tag}" Foreground="{DynamicResource Dim}" FontSize="13" FontWeight="Normal"
+                     Margin="61,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+        </Grid>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Well" Property="BorderBrush" Value="{DynamicResource Dim}"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True">
+          <Setter TargetName="Well" Property="Background" Value="{DynamicResource Paper}"/>
+          <Setter TargetName="Well" Property="BorderBrush" Value="{DynamicResource Ink}"/>
+        </Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Choice" TargetType="MenuItem">
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="MenuItem">
+      <Border x:Name="Row" Background="Transparent" CornerRadius="10" MinHeight="38" Padding="10,7,12,7" Margin="0,1">
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Path x:Name="Mark" Data="M 1,7 L 5,11 L 13,2" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.8"
+                StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Visibility="Hidden"/>
+          <TextBlock Grid.Column="1" Text="{TemplateBinding Header}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+        </Grid>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsChecked" Value="True">
+          <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+          <Setter TargetName="Row" Property="Background" Value="{DynamicResource Inset}"/>
+          <Setter Property="FontWeight" Value="SemiBold"/>
+        </Trigger>
+        <Trigger Property="Tag" Value="{x:Null}">
+          <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+          <Setter TargetName="Mark" Property="Data" Value="M13,6 A6,6 0 1 0 13,10 M13,1 V6 H8"/>
+          <Setter Property="Foreground" Value="{DynamicResource Dim}"/>
+        </Trigger>
+        <Trigger Property="IsHighlighted" Value="True">
+          <Setter TargetName="Row" Property="Background" Value="{DynamicResource Action}"/>
+          <Setter Property="Foreground" Value="{DynamicResource ActionText}"/>
+        </Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Row" Property="Opacity" Value=".65"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Picker" TargetType="ContextMenu">
+    <Setter Property="FontFamily" Value="Segoe UI"/><Setter Property="FontSize" Value="14"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ContextMenu">
+      <Border Background="{DynamicResource MenuGlass}" BorderBrush="{DynamicResource Edge}" BorderThickness="1"
+              Margin="12,7,12,17" CornerRadius="19" Padding="6" Width="376">
+        <Border.Effect><DropShadowEffect Color="#0A0B0D" BlurRadius="16" ShadowDepth="4" Direction="270" Opacity=".3"/></Border.Effect>
+        <Border.Triggers><EventTrigger RoutedEvent="Loaded"><BeginStoryboard><Storyboard>
+          <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:.12"/>
+        </Storyboard></BeginStoryboard></EventTrigger></Border.Triggers>
+        <ScrollViewer MaxHeight="315" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+          <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"/>
+        </ScrollViewer>
+      </Border>
     </ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style TargetType="CheckBox">
@@ -53,26 +127,33 @@
       <StackPanel>
         <Grid>
           <StackPanel Orientation="Horizontal">
-            <Border CornerRadius="12" Width="43" Height="43" Name="Tile" Background="{StaticResource Chrome}" BorderBrush="{StaticResource Rim}" BorderThickness="1">
+            <Border CornerRadius="14" Width="50" Height="50" Name="Tile" Background="{StaticResource Chrome}" BorderBrush="{StaticResource Rim}" BorderThickness="1">
               <Border.Effect><DropShadowEffect Color="#0C0C14" BlurRadius="5" Direction="270" ShadowDepth="2" Opacity=".16"/></Border.Effect>
-              <Viewbox Margin="8"><Path x:Name="Glyph" Fill="#23252B" Stretch="Uniform"/></Viewbox>
+              <Viewbox Margin="10"><Path x:Name="Glyph" Fill="#23252B" Stretch="Uniform"/></Viewbox>
             </Border>
             <StackPanel Margin="12,0,0,0">
               <TextBlock Name="Title" FontSize="17" FontWeight="SemiBold"/>
-              <Button Name="Source" Padding="0" MinHeight="20" MaxWidth="265" HorizontalAlignment="Left" BorderThickness="0" Background="Transparent" FontWeight="Normal" Foreground="{DynamicResource Dim}" FontSize="13">
-                <StackPanel Orientation="Horizontal"><TextBlock Name="DeviceName" TextTrimming="CharacterEllipsis" MaxWidth="236"/><Path Stroke="{DynamicResource Dim}" StrokeThickness="1.5" Data="M0,0 L4,4 L8,0" VerticalAlignment="Center" Margin="6,3,2,0"/></StackPanel>
+              <Button Name="Source" Padding="11,4" MinHeight="29" Margin="0,3,0,0" HorizontalAlignment="Left" BorderThickness="1" FontWeight="Normal" FontSize="13">
+                <StackPanel Orientation="Horizontal">
+                  <Path Name="BluetoothIcon" Visibility="Collapsed" Data="M1,3 L9,11 5,14 V0 L9,3 1,11" Stroke="{DynamicResource Ink}" StrokeThickness="1.45" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                  <TextBlock Name="DeviceName" TextTrimming="CharacterEllipsis" MaxWidth="211" VerticalAlignment="Center"/><Path Stroke="{DynamicResource Dim}" StrokeThickness="1.5" StrokeLineJoin="Round" Data="M0,4 L4,0 L8,4 M0,8 L4,12 L8,8" VerticalAlignment="Center" Margin="10,0,1,0"/></StackPanel>
               </Button>
             </StackPanel>
           </StackPanel>
-          <Button Name="Start" BorderThickness="1" Width="82" Height="36" Foreground="White" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+          <Button Name="Start" BorderThickness="1" Width="88" Height="38" Foreground="White" HorizontalAlignment="Right" VerticalAlignment="Center"/>
         </Grid>
-        <Border Height="1" Background="{DynamicResource Line}" Margin="0,13,0,12"/>
+        <Border Height="1" Background="{DynamicResource Line}" Margin="0,12,0,9"/>
+        <DockPanel Margin="1,0,1,8">
+          <TextBlock x:Name="State" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center"/>
+          <TextBlock Name="Sub" Style="{StaticResource Small}" TextAlignment="Right" Margin="5,0,0,0" VerticalAlignment="Center"/>
+        </DockPanel>
         <Grid>
-          <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left">
-            <TextBlock x:Name="State" FontWeight="SemiBold" FontSize="15"/>
-            <TextBlock Name="Sub" Style="{StaticResource Small}" Margin="0,2,0,0"/>
+          <StackPanel Orientation="Horizontal" Name="Fields" HorizontalAlignment="Left">
+            <TextBox Name="Hours" Style="{StaticResource Duration}" Tag="hr"/>
+            <TextBox Name="Minutes" Style="{StaticResource Duration}" Tag="min" Margin="10,0"/>
+            <TextBox Name="Seconds" Style="{StaticResource Duration}" Tag="sec"/>
           </StackPanel>
-          <StackPanel Orientation="Horizontal" Name="Fields" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+          <Button Name="Apply" Width="88" Height="38" Content="Apply" BorderThickness="1" HorizontalAlignment="Right"/>
         </Grid>
       </StackPanel>
     </Border>

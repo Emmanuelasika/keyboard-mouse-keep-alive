@@ -14,8 +14,14 @@ internal sealed class Channel {
     internal bool Enabled, Busy;
     internal Channel(int type) { Type=type; Name=type==1?"Keyboard":"Mouse"; }
 
+    static bool Digits(string text) {
+        if(string.IsNullOrEmpty(text) || text.Length>2)return false;
+        foreach(char c in text)if(c<'0' || c>'9')return false;
+        return true;
+    }
     internal static int Duration(string hours,string minutes,string seconds) {
         int h,m,s;
+        if(!Digits(hours) || !Digits(minutes) || !Digits(seconds))return 0;
         if(!int.TryParse(hours,out h) || !int.TryParse(minutes,out m) || !int.TryParse(seconds,out s) ||
             h<0 || h>99 || m<0 || m>=60 || s<0 || s>=60)return 0;
         return h*3600+m*60+s;
@@ -93,7 +99,10 @@ internal sealed class Engine : IDisposable {
             active=true;
             if(d.Address.Length!=0){
                 string name;
-                if(Names.TryGetValue(d.Address,out name))d.Poll(name,now);
+                if(Inputs!=null && Inputs.Sources[d.Type].Contains(d.Address)){
+                    if(Inputs.IsBle(d.Address) && Names.TryGetValue(d.Address,out name))d.Poll(name,now);
+                    else d.Reply="Input connected";
+                }
                 else d.Reply="Device unavailable";
             }
         }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up WakePair on Windows 11 | WakePair</title>
+<meta name="description" content="Install the portable Windows tray app, choose a keyboard or mouse, set independent timers and check the first input after a break.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wakepair.pages.dev/guides/wakepair-windows/"><link rel="icon" href="/icon.svg">
+<meta property="og:url" content="https://wakepair.pages.dev/guides/wakepair-windows/"><meta property="og:type" content="article">
+<meta property="og:title" content="Set up WakePair on Windows 11"><meta property="og:site_name" content="WakePair">
+<meta property="og:description" content="Install the portable Windows tray app, choose a keyboard or mouse, set independent timers and check the first input after a break."><meta property="og:image" content="https://wakepair.pages.dev/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/guides/library.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "name": "Set up WakePair on Windows 11", "url": "https://wakepair.pages.dev/guides/wakepair-windows/", "description": "Install the portable Windows tray app, choose a keyboard or mouse, set independent timers and check the first input after a break.", "image": "https://wakepair.pages.dev/windows.png", "inLanguage": "en", "headline": "How to keep Windows awake with separate keyboard and mouse timers", "author": {"@type": "Organization", "name": "WakePair", "url": "https://wakepair.pages.dev/"}, "mainEntityOfPage": "https://wakepair.pages.dev/guides/wakepair-windows/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WakePair", "item": "https://wakepair.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://wakepair.pages.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "Set up WakePair on Windows 11", "item": "https://wakepair.pages.dev/guides/wakepair-windows/"}]}]}</script><script defer src="/guides/library.js"></script>
+</head><body id="top" class="library"><a class="skip" href="#content">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="34" height="34" alt="">WakePair</a>
+      <a class="desktop" href="/#timers">How it works</a>
+      <a class="desktop" href="/#devices">Compatibility</a>
+      <a href="/guides/">Guides</a>
+      <a class="desktop" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+      <a href="/#get" class="nav-cta">Download</a>
+    </nav>
+  </header>
+
+  <main id="content"><div class="wrap"><div class="bread"><a href="/guides/">Guides</a> / Windows 11</div>
+    <div class="reader"><div class="copy"><h1>How to keep Windows awake with separate keyboard and mouse timers</h1><div class="lead"><p>Open WakePair, set the three fields on each card and click <strong>Start</strong> for the devices you want to use. You can leave pointer movement off. Windows receives a system sleep request while either countdown has time remaining.</p></div>
+
+<p><img alt="WakePair on Windows with both idle limits set to five hours" loading="lazy" src="/windows.png"/></p>
+<h2 id="install-the-portable-app">Install the portable app</h2>
+<ol>
+<li>Open the <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest">official GitHub release</a>. For Windows 11 x64, choose <strong>WakePair.exe</strong>. The source archive is for developers.</li>
+<li>Save the EXE in a folder you intend to keep. This app runs from that location. It has no installation wizard. The Windows build is unsigned. If Windows shows a warning, check the source and verify the download before deciding whether to run it.</li>
+<li>If you want to check the file, open PowerShell in its folder and run <code>Get-FileHash .\WakePair.exe -Algorithm SHA256</code>. Compare the complete hash to the WakePair.exe line in the same release’s <strong>SHA256SUMS.txt</strong>. Stop if it differs.</li>
+<li>Open the app. A <strong>Ready</strong> label means you can configure a session. Click the tray icon to bring the window back if it is hidden.</li>
+</ol>
+<h2 id="choose-which-input-counts">Choose which input counts</h2>
+<p>Open the menu below <strong>Keyboard</strong>. Choose <strong>Any keyboard</strong> if you switch between your laptop and desk, or choose the entry marked <strong>Built-in</strong> to count only the laptop keyboard. Then open the <strong>Mouse</strong> menu and choose a mouse, touchpad or <strong>Any mouse or trackpad</strong>. A separate keypad can appear as a keyboard if Windows reports it as a separate input.</p>
+<ul>
+<li><strong>Bluetooth</strong> entries show the Bluetooth symbol when selected. For the Freewolf combo, choose <strong>T96-BT2</strong> under Keyboard and <strong>T96Mouse1</strong> under Mouse. Compatible Bluetooth Low Energy devices may also return battery readings.</li>
+<li><strong>USB</strong> can mean a wired device or a wireless receiver. Some receivers use a generic name. Unplug the receiver, choose <strong>Refresh devices</strong> and check which entry disappeared. Reconnect and refresh again. Keep another input available for this test.</li>
+<li><strong>Built-in</strong> covers inputs Windows identifies as internal, such as a laptop keyboard or touchpad. If a device is missing, try the general input option and test whether the timer resets.</li>
+</ul>
+<h2 id="change-hours-while-a-timer-is-running">Change hours while a timer is running</h2>
+<p>Click the number next to <strong>hr</strong>, type a value from 0 to 99 and press <strong>Enter</strong> or select <strong>Apply</strong>. The chosen timer restarts with the new duration. The other card keeps its own limit. Use the up and down arrow keys to adjust a number or <strong>Esc</strong> to discard changes. Minutes and seconds each accept 0 to 59. An unchanged value or an all-zero duration leaves Apply disabled.</p>
+<h2 id="try-a-short-rehearsal">Try a short rehearsal</h2>
+<p>Set the keyboard to <strong>00:02:00</strong> and the mouse to <strong>00:00:30</strong>. Start both. Keep your hands off the pointer and type one letter in a blank document after 20 seconds. The keyboard timer should reset to two minutes. The mouse timer should reach zero about ten seconds later. Windows should still have an active sleep request from the keyboard.</p>
+<p>Move the mouse to start its enabled countdown again. To switch to a five-hour session, enter <strong>05:00:00</strong> and select <strong>Apply</strong> on each card. Use <strong>Hide to tray</strong> to leave the app running. Right-click the tray icon to stop both timers or quit.</p>
+<h2 id="what-happens-at-sign-in">What happens at sign-in?</h2>
+<p>In version 1.2, <strong>Open at sign-in</strong> launches the tray app and restarts the timers you left enabled. Stop a timer before quitting to leave it off next time. A <strong>Start</strong> button means that card is stopped. Turn off the sign-in option before moving or deleting the EXE.</p>
+<p>Windows may still turn off the screen, and a wireless accessory can enter its own sleep mode. To see whether a battery check helps your particular keyboard, leave it untouched past its usual sleep interval and press one letter once. Repeat with the check off and compare the first letter in each trial.</p>
+
+    <div class="actions"><a href="/#get">Get WakePair</a><a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/blob/main/docs/guides/wakepair-windows.md">Read on GitHub ↗</a></div></div><aside><b>On this page</b><a href="#install-the-portable-app">Install the portable app</a><a href="#choose-which-input-counts">Choose which input counts</a><a href="#change-hours-while-a-timer-is-running">Change hours while a timer is running</a><a href="#try-a-short-rehearsal">Try a short rehearsal</a><a href="#what-happens-at-sign-in">What happens at sign-in?</a><a class="all" href="/guides/">All guides ↗</a></aside></div>
+    <section class="next"><h2>Related guides</h2><div class="grid"><a class="topic" href="/guides/windows-11-sleep-settings/"><b>How to Change the Sleep Timeout in Windows 11</b><span>Set separate Windows 11 sleep and screen timeouts for battery and plugged-in use. Try a quick test to find out why your screen goes dark early.</span></a><a class="topic" href="/guides/idle-timer-calculator/"><b>Keyboard and mouse idle timer calculator</b><span>Calculate when two idle timers expire and how a new keypress or movement changes the time your computer can return to normal sleep settings.</span></a><a class="topic" href="/guides/bluetooth-battery-level/"><b>Check Bluetooth Keyboard and Mouse Battery on Windows and Mac</b><span>Find your keyboard or mouse battery level on Windows 11 and Mac. Check why a percentage is missing and how to tell if a USB receiver is in use.</span></a></div></section></div></main><footer>
+    <div class="wrap">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="32" height="32" alt="">WakePair</a>
+      <a href="/#get">Downloads</a><a href="/guides/">Guides</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/issues">Report an issue</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+    </div>
+  </footer>
+</body></html>

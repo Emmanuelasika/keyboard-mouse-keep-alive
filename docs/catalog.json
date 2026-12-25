@@ -1,0 +1,117 @@
+{
+  "bluetooth-keyboard-first-keystroke": {
+    "category": "Keyboard and mouse problems",
+    "title": "Bluetooth Keyboard Missing the First Keystroke After Idle?",
+    "description": "Use a two-letter test to spot a lost first key, a delayed response or a disconnect after idle. Compare Bluetooth with your keyboard’s USB receiver."
+  },
+  "wireless-mouse-sleep-delay": {
+    "category": "Keyboard and mouse problems",
+    "title": "Wireless mouse stops responding after sitting idle",
+    "description": "Test a missed first click or delayed movement after a pause, then check sleep settings and wake actions for Razer, Corsair and Dell mice."
+  },
+  "windows-bluetooth-disconnects": {
+    "category": "Keyboard and mouse problems",
+    "title": "Bluetooth Mouse and Keyboard Keep Disconnecting on Windows 11",
+    "description": "Find out why your Bluetooth mouse and keyboard cut out mid-use on Windows 11. Test for interference, check adapter power settings and roll back a driver."
+  },
+  "magic-mouse-keyboard-connection": {
+    "category": "Keyboard and mouse problems",
+    "title": "Magic Mouse or Magic Keyboard Won’t Connect to Mac?",
+    "description": "Pair a Magic Mouse or Magic Keyboard by cable, reconnect older battery models, and check whether pointer lag is a Bluetooth dropout or a tracking issue."
+  },
+  "usb-3-wireless-interference": {
+    "category": "Keyboard and mouse problems",
+    "title": "USB 3.0 Interference Causing Wireless Mouse or Keyboard Lag",
+    "description": "Mouse stuttering or keyboard dropping letters when you plug in a USB 3.0 drive or hub? Test receiver placement and find a spot that works."
+  },
+  "freewolf-t96-sleep-mode": {
+    "category": "Device settings",
+    "title": "Freewolf T96 sleep mode, backlight and missed keys",
+    "description": "Check why a Freewolf T96 goes dark or misses the first key. Test keyboard and mouse wake times, identify Bluetooth names and adjust the backlight."
+  },
+  "keychron-auto-sleep": {
+    "category": "Device settings",
+    "title": "Keychron Auto Sleep Shortcuts and Timers by Model",
+    "description": "Find the Bluetooth sleep shortcuts for the Keychron K2, K7, K8, K10 and K12, check K Pro backlight timing and test for a missed first keypress."
+  },
+  "logitech-mx-keys-backlight": {
+    "category": "Device settings",
+    "title": "Logitech MX Keys Backlight Timeout and Keyboard Sleep",
+    "description": "Adjust the MX Keys S backlight timeout, check lighting on the original MX Keys and Mini, and test whether the first keystroke registers after a pause."
+  },
+  "razer-mouse-sleep-settings": {
+    "category": "Device settings",
+    "title": "How to Change Razer Mouse Sleep Settings in Synapse",
+    "description": "Find the sleep timer on a Razer Cobra, Viper or Basilisk, compare it with Low Power Mode and test whether idle sleep delays your first movement."
+  },
+  "bluetooth-battery-level": {
+    "category": "Device settings",
+    "title": "Check Bluetooth Keyboard and Mouse Battery on Windows and Mac",
+    "description": "Find your keyboard or mouse battery level on Windows 11 and Mac. Check why a percentage is missing and how to tell if a USB receiver is in use."
+  },
+  "bluetooth-vs-usb-receiver": {
+    "category": "Device settings",
+    "title": "Bluetooth or USB Receiver for Your Keyboard and Mouse?",
+    "description": "Choose Bluetooth or a 2.4 GHz USB receiver, check Logi Bolt and Unifying compatibility, and test which connection catches the first input after a break."
+  },
+  "windows-11-sleep-settings": {
+    "category": "Windows 11",
+    "title": "How to Change the Sleep Timeout in Windows 11",
+    "description": "Set separate Windows 11 sleep and screen timeouts for battery and plugged-in use. Try a quick test to find out why your screen goes dark early."
+  },
+  "powertoys-awake": {
+    "category": "Windows 11",
+    "title": "How to set a PowerToys Awake timer on Windows 11",
+    "description": "Set a PowerToys Awake timer, check what happens when you lock Windows, and choose between a fixed deadline and timers that restart as you type."
+  },
+  "powercfg-sleep-diagnostics": {
+    "category": "Windows 11",
+    "title": "Why Windows 11 Won't Sleep or Wakes Up by Itself",
+    "description": "Use powercfg to find apps keeping Windows 11 awake, check what woke your PC last and catch scheduled wake timers before they expire."
+  },
+  "wakepair-windows": {
+    "category": "Windows 11",
+    "title": "Set up WakePair on Windows 11",
+    "description": "Install the portable Windows tray app, choose a keyboard or mouse, set independent timers and check the first input after a break."
+  },
+  "mac-sleep-settings": {
+    "category": "Mac",
+    "title": "How to Keep a Mac Awake With the Screen Off",
+    "description": "Set sleep and display timeouts on a plugged-in MacBook or desktop Mac, then check whether work continues while the screen is locked."
+  },
+  "caffeinate-mac": {
+    "category": "Mac",
+    "title": "How to Keep Your Mac Awake With the caffeinate Command",
+    "description": "Use caffeinate in Terminal to keep your Mac awake for an hour or until a job finishes. Check the sleep request and stop it without interrupting the job."
+  },
+  "macbook-clamshell-mode": {
+    "category": "Mac",
+    "title": "MacBook Clamshell Mode With an External Monitor",
+    "description": "Use your MacBook with the lid closed, check USB-C monitor power and accessory approval, and diagnose a black screen or missing second display."
+  },
+  "wakepair-mac": {
+    "category": "Mac",
+    "title": "How to use WakePair on Mac",
+    "description": "Install the universal Mac app, set keyboard and mouse idle limits in the menu bar, and check a compatible Bluetooth accessory’s battery."
+  },
+  "idle-timer-calculator": {
+    "category": "Everyday tasks",
+    "title": "Keyboard and mouse idle timer calculator",
+    "description": "Calculate when two idle timers expire and how a new keypress or movement changes the time your computer can return to normal sleep settings."
+  },
+  "keep-downloads-running": {
+    "category": "Everyday tasks",
+    "title": "Keep Downloads Running Overnight With the Screen Off",
+    "description": "Set up Windows 11 or a Mac for overnight downloads, estimate the time needed, test progress with the screen off and verify the finished files."
+  },
+  "presentation-screen-timeout": {
+    "category": "Everyday tasks",
+    "title": "How to keep your screen on during a presentation",
+    "description": "Set Windows 11 or Mac display timers, check PowerPoint, Keynote or Google Slides on a projector, and rehearse a long pause before your talk."
+  },
+  "mouse-jiggler-vs-keep-awake": {
+    "category": "Everyday tasks",
+    "title": "Mouse Jiggler vs. Keep-Awake App for Windows and Mac",
+    "description": "Compare mouse movers and sleep prevention on Windows and Mac, keep a task running with the screen off, and test a wireless mouse that hesitates."
+  }
+}

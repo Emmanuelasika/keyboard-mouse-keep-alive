@@ -33,7 +33,7 @@
     "@id": "https://wakepair.pages.dev/#wakepair",
     "name": "WakePair",
     "alternateName": "WakePair Keyboard and Mouse Keep Alive",
-    "softwareVersion": "1.1.0",
+    "softwareVersion": "1.2.0",
     "operatingSystem": ["Windows 11 x64", "macOS 13 or later"],
     "applicationCategory": "UtilitiesApplication",
     "description": "A desktop utility that keeps the computer awake while a keyboard or mouse timer runs. Includes separate idle limits, optional pointer nudges and Bluetooth LE battery checks on compatible devices.",
@@ -64,8 +64,8 @@
       <a class="brand" href="#top"><img src="/icon.svg" width="34" height="34" alt="">WakePair</a>
       <a class="desktop" href="#timers">How it works</a>
       <a class="desktop" href="#devices">Compatibility</a>
-      <a class="desktop" href="#questions">FAQ</a>
-      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="/guides/">Guides</a>
+      <a class="desktop" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <a href="#get" class="nav-cta">Download</a>
     </nav>
   </header>
@@ -80,7 +80,7 @@
           <a class="pill primary" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest/download/WakePair.exe"><svg aria-hidden="true"><use href="#windows"/></svg>Windows <svg aria-hidden="true"><use href="#download"/></svg></a>
           <a class="pill secondary" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/releases/latest/download/WakePair.dmg"><svg aria-hidden="true"><use href="#apple"/></svg>macOS <svg aria-hidden="true"><use href="#download"/></svg></a>
         </div>
-        <p class="small">Free &nbsp;·&nbsp; v1.1.0 &nbsp;·&nbsp; <a href="#get">Installation &amp; signing details</a></p>
+        <p class="small">Free &nbsp;·&nbsp; v1.2.0 &nbsp;·&nbsp; <a href="#get">Installation &amp; signing details</a></p>
       </div>
       <div class="studio" aria-hidden="true">
         <div class="aura"></div>
@@ -131,7 +131,7 @@
           <div><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="7" y="8" width="34" height="25" rx="3"/><path d="M3 33h42l-3 6H6l-3-6Zm17 3h8"/></svg>Built-in</div>
         </div>
         <p class="note">Some Bluetooth LE devices also support battery checks. Your keyboard or mouse still controls its own sleep behavior.</p>
-        <a class="accent" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/blob/main/docs/devices.md">Browse the device guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="accent" href="/guides/wireless-device-guide/">Browse the device guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
 
@@ -171,6 +171,19 @@
       </div>
     </section>
 
+    <section class="learn wrap" aria-labelledby="guides-title">
+      <h2 id="guides-title">What went to sleep?</h2>
+      <p>Start with the symptom. Your keyboard, mouse, screen and computer each have their own power settings.</p>
+      <div>
+        <a href="/guides/bluetooth-keyboard-first-keystroke/">Keyboard misses the first letter</a>
+        <a href="/guides/wireless-mouse-sleep-delay/">Mouse needs a click to wake up</a>
+        <a href="/guides/windows-11-sleep-settings/">Windows 11 sleeps too soon</a>
+        <a href="/guides/mac-sleep-settings/">Keep a Mac awake with the screen off</a>
+        <a href="/guides/idle-timer-calculator/">Calculate two idle timers</a>
+        <a href="/guides/keep-downloads-running/">Keep a download running overnight</a>
+      </div>
+      <a href="/guides/" class="pill dark">Explore all guides →</a>
+    </section>
     <section id="questions" class="faq wrap" aria-labelledby="faq-title">
       <h2 id="faq-title">Questions,<br><em>answered.</em></h2>
       <div>
@@ -178,7 +191,7 @@
         <details><summary>Does WakePair work without Bluetooth?</summary><p>Yes. The keyboard and mouse timers use operating system input, including many 2.4 GHz USB receivers, wired peripherals and laptop keyboards and trackpads. Bluetooth is only needed for the separate battery checks.</p></details>
         <details><summary>Does WakePair move the mouse?</summary><p>Only if you enable the optional pointer nudge. It moves the on-screen pointer slightly and returns it without clicking. A simulated movement on your computer cannot reset every physical mouse’s sleep timer.</p></details>
         <details><summary>Will my screen stay on?</summary><p>WakePair targets automatic system sleep. Display dimming, screen locks and other power policies may still apply. Keeping a laptop awake or polling battery levels can use more power.</p></details>
-        <details><summary>How do I set different idle times?</summary><p>Set the keyboard and mouse timers separately in hours, minutes and seconds. Both default to five hours. Select <strong>Stop</strong> to edit a running timer, then <strong>Start</strong> to apply the new time.</p></details>
+        <details><summary>How do I set different idle times?</summary><p>Set the keyboard and mouse timers separately in hours, minutes and seconds. Both default to five hours. Change a running timer and select <strong>Apply</strong> to restart just that countdown.</p></details>
         <details><summary>What does it record?</summary><p>WakePair uses activity signals to reset the timers. It does not record what you type or send your input to a server. You can review the <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">source on GitHub</a>.</p></details>
       </div>
     </section>
@@ -186,7 +199,7 @@
   <footer>
     <div class="wrap">
       <a class="brand" href="#top"><img src="/icon.svg" width="32" height="32" alt="">WakePair</a>
-      <a href="#get">Downloads</a>
+      <a href="#get">Downloads</a><a href="/guides/">Guides</a>
       <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/issues">Report an issue</a>
       <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>

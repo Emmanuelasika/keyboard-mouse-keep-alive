@@ -1,0 +1,70 @@
+.library main{padding:calc(var(--nav) + 60px) 0 96px;background:radial-gradient(ellipse 75vw 510px at 75vw 0,#e1e2e8,transparent),#fafafc}
+.library h1,.library .collection h2,.library .next h2{color:#18181c;letter-spacing:-.05em;line-height:1.04;font-size:clamp(38px,4.35vw,64px);overflow-wrap:anywhere;margin:0}
+.library .topper h1{font-size:clamp(49px,6.1vw,88px);max-width:9em;margin:19px 0}
+.topper{display:grid;grid-template-columns:1.2fr 1fr;gap:7%;align-items:center;margin-bottom:72px}
+.topper p:not(.eyebrow){font-size:clamp(18px,1.5vw,23px);line-height:1.45;max-width:26em;color:#565862}
+.library .eyebrow{color:#51525c}
+.triage,.calc,.finder{background:linear-gradient(137deg,#fff,#f8f8fbab);padding:clamp(18px,2.4vw,36px);border:1px solid #fff;box-shadow:0 12px 40px #27284010,0 1px 5px #0001;border-radius:26px;min-width:0}
+.library input,.library select,.library button{font:inherit;border:1px solid #d5d6dd;padding:12px 14px;border-radius:13px;width:100%;min-width:0;color:#15161a;background:#fff}
+.triage a,.filters a,.actions a{display:block;font-weight:600;letter-spacing:-.02em;padding:9px 0}
+.triage a:hover,.filters a:hover,.actions a:hover,.bread a:hover{text-decoration:underline}
+.library label{display:block;font-weight:600;letter-spacing:-.03em;font-size:22px}
+.triage select,.finder input{margin:17px 0;cursor:pointer}
+.library-search{display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding-block:22px;border-block:1px solid #d7d8dd}
+.library-search input{flex:1;min-width:min(100%,240px);border-radius:24px;padding-inline:20px}
+.filters{display:flex;gap:6px 21px;flex-wrap:wrap;font-size:15px}
+#count{padding-top:12px;font-size:15px;color:#535561}
+.library .collection h2,.library .next h2{font-size:clamp(30px,3vw,42px);margin:0 0 22px}
+.collection{padding-top:55px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+a.topic{display:block;padding:24px;background:#fff;border-radius:21px;border:1px solid #e3e3e8;box-shadow:0 5px 14px #21212f04;transition:box-shadow .2s, border-color .2s}
+.topic b{display:block;font-size:21px;letter-spacing:-.034em;line-height:1.23;font-weight:600}
+.topic b:after{content:" ↗";font-weight:400;color:#666873}
+.topic span{display:block;margin-top:12px;color:#5a5c66;font-size:16px;line-height:1.5;font-weight:400}
+a.topic:hover{box-shadow:0 9px 29px #14141c10;border-color:#aaaab1;text-decoration:none}
+.triage .topic{margin-bottom:10px;padding:14px}
+.triage .topic b{font-size:16px}
+.triage .topic span{display:none}
+.reader{display:grid;grid-template-columns:minmax(0,760px) minmax(195px,245px);gap:9%;align-items:start}
+.bread{font-weight:500;color:#61616d;display:flex;gap:12px;font-size:15px;margin-bottom:27px}
+.bread a{font-weight:600;color:#1b1b20}
+.library h1{font-size:clamp(38px,4.1vw,60px);text-align:left}
+.copy{font-size:18px;line-height:1.66;color:#32343b;overflow-wrap:anywhere;min-width:0}
+.copy h2,.copy h3{font-size:clamp(26px,2.4vw,34px);line-height:1.15;letter-spacing:-.038em;color:#18181c;margin:46px 0 17px}
+.copy h3{font-size:23px;margin-top:30px}
+.copy p,.copy ul,.copy ol,.table-scroll,.copy pre{margin:0 0 20px}
+.copy .lead{font-size:clamp(19px,1.6vw,23px);line-height:1.48;letter-spacing:-.016em;color:#494b56;margin-top:24px}
+.copy a{color:#343b51;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#8e96a9}
+.copy a:hover{text-decoration-color:currentColor}
+.copy li{margin:10px 0}
+.copy ol,.copy ul{padding-left:1.35em}
+.copy img{width:min(96%,480px);margin:30px auto;border-radius:19px;box-shadow:0 9px 35px #0f112022}
+.copy code{font-size:.9em;background:#ececf1;padding:2px 4px;border-radius:5px}
+.copy pre{padding:18px;border-radius:16px;background:#202126;color:#fff;overflow:auto}
+.copy pre code{background:none;padding:0}
+.copy blockquote{margin:18px 0;border-left:3px solid #aeb0bc;padding-left:22px}
+.table-scroll{overflow:auto;border:1px solid #dddde3;border-radius:16px;background:#fff}
+.copy table{border-collapse:collapse;font-size:16px;line-height:1.48;text-align:left;width:100%;min-width:510px;overflow-wrap:normal}
+.copy .models{min-width:635px}
+.copy th,.copy td{padding:14px;vertical-align:top}
+.copy th{background:#eaeaf0}
+.copy td{border-top:1px solid #e6e6ec}
+.reader aside{position:sticky;top:calc(var(--nav) + 28px);font-size:15px;max-height:calc(100vh - var(--nav) - 65px);overflow:auto}
+.reader aside a{display:block;color:#575864;line-height:1.46;padding:9px 0}
+.reader aside b{display:block;margin-bottom:9px}
+.reader aside a:hover,.reader aside .all{color:#16171a;text-decoration:underline;text-underline-offset:4px}
+.actions{display:flex;flex-wrap:wrap;gap:15px 25px;align-items:center;margin-top:40px}
+.actions a{font-size:16px}
+.actions a:first-child{background:#1b1c20;color:white;padding:11px 22px;border-radius:30px;text-decoration:none}
+.next{border-top:1px solid #dddde6;margin-top:65px;padding-top:45px}
+.library .calc h2{margin-top:0}
+.times{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:12px;font-size:15px}
+.times input{font-variant-numeric:tabular-nums;text-align:center;padding:11px 0}
+.calc output{display:block;font-size:20px;margin-top:22px;font-weight:600}
+.calc button{width:auto;margin-top:12px;font-size:15px;padding:7px 12px}
+.calc button:hover{background:#ededf2}
+.finder{margin:15px 0 25px}
+.finder input{cursor:text}
+#matches{font-size:15px;display:block}
+@media(max-width:980px){.reader{display:block;max-width:760px;margin:auto}.reader aside{display:none}.grid{grid-template-columns:1fr 1fr}.topper{gap:5%}}
+@media(max-width:760px){.topper{display:block;margin-bottom:30px}.triage{margin-top:30px}.grid{grid-template-columns:1fr}.library main{padding-top:calc(var(--nav) + 35px)}.library-search{gap:11px}.filters{gap:2px 16px}.copy{font-size:17px}.times{gap:5px;font-size:13px}.times input{font-size:15px}.calc{padding:15px}.library input,.library select{font-size:16px}.library select{padding-inline:7px}.library .times input{font-size:14px}.library .copy h2{scroll-margin-top:12px}.library .wrap:not(nav){width:90%}.collection{padding-top:35px}.library h1{font-size:36px}.reader .bread{flex-wrap:wrap}.library .topic{padding:20px}.library .triage .topic{padding:14px}}

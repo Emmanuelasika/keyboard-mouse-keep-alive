@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Keep a Mac Awake With the Screen Off | WakePair</title>
+<meta name="description" content="Set sleep and display timeouts on a plugged-in MacBook or desktop Mac, then check whether work continues while the screen is locked.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wakepair.pages.dev/guides/mac-sleep-settings/"><link rel="icon" href="/icon.svg">
+<meta property="og:url" content="https://wakepair.pages.dev/guides/mac-sleep-settings/"><meta property="og:type" content="article">
+<meta property="og:title" content="How to Keep a Mac Awake With the Screen Off"><meta property="og:site_name" content="WakePair">
+<meta property="og:description" content="Set sleep and display timeouts on a plugged-in MacBook or desktop Mac, then check whether work continues while the screen is locked."><meta property="og:image" content="https://wakepair.pages.dev/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/guides/library.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "name": "How to Keep a Mac Awake With the Screen Off", "url": "https://wakepair.pages.dev/guides/mac-sleep-settings/", "description": "Set sleep and display timeouts on a plugged-in MacBook or desktop Mac, then check whether work continues while the screen is locked.", "image": "https://wakepair.pages.dev/social.png", "inLanguage": "en", "headline": "How to keep a Mac awake with the screen off", "author": {"@type": "Organization", "name": "WakePair", "url": "https://wakepair.pages.dev/"}, "mainEntityOfPage": "https://wakepair.pages.dev/guides/mac-sleep-settings/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WakePair", "item": "https://wakepair.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://wakepair.pages.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Keep a Mac Awake With the Screen Off", "item": "https://wakepair.pages.dev/guides/mac-sleep-settings/"}]}]}</script><script defer src="/guides/library.js"></script>
+</head><body id="top" class="library"><a class="skip" href="#content">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="34" height="34" alt="">WakePair</a>
+      <a class="desktop" href="/#timers">How it works</a>
+      <a class="desktop" href="/#devices">Compatibility</a>
+      <a href="/guides/">Guides</a>
+      <a class="desktop" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+      <a href="/#get" class="nav-cta">Download</a>
+    </nav>
+  </header>
+
+  <main id="content"><div class="wrap"><div class="bread"><a href="/guides/">Guides</a> / Mac</div>
+    <div class="reader"><div class="copy"><h1>How to keep a Mac awake with the screen off</h1><div class="lead"><p>On a plugged-in MacBook, go to <strong>System Settings &gt; Battery &gt; Options</strong> and turn on <strong>Prevent automatic sleeping on power adapter when the display is off</strong>. On a desktop Mac, use <strong>System Settings &gt; Energy</strong>. You can still let the screen go dark after a few minutes and require a password when you return.</p></div>
+
+<h2 id="set-up-a-macbook-for-a-long-task">Set up a MacBook for a long task</h2>
+<p>Suppose you're exporting a video at your desk. You want the export to continue while you're away, but there's no reason to leave the preview lit the whole time.</p>
+<ol>
+<li>Connect the MacBook to power and leave the lid open.</li>
+<li>Open the <strong>Apple menu &gt; System Settings &gt; Battery &gt; Options</strong>. Enable the automatic sleep prevention switch described above, then click <strong>Done</strong> if prompted.</li>
+<li>Go back to <strong>Lock Screen</strong> in the sidebar. Find the display timeout for <strong>power adapter</strong> and choose a short interval, such as five minutes.</li>
+<li>Leave the <strong>battery</strong> timeout at your usual setting. If you unplug the MacBook, the power adapter switch no longer protects the export from idle sleep.</li>
+</ol>
+<p>If you're reading a long document and want the page to stay visible, increase the display timeout for your current power source instead. The sleep prevention switch alone still lets the panel go dark. <a href="https://support.apple.com/guide/mac-help/mchle41a6ccd/mac">Apple's sleep and wake guide</a> lists both controls and notes that available options vary by Mac.</p>
+<h2 id="find-the-desktop-setting-on-an-imac-mac-mini-or-mac-studio">Find the desktop setting on an iMac, Mac mini or Mac Studio</h2>
+<p>Open <strong>System Settings &gt; Energy</strong> and turn on <strong>Prevent automatic sleeping when the display is off</strong>. If your sidebar says <strong>Energy Saver</strong>, use that pane. That's the name in <a href="https://support.apple.com/guide/mac-help/mchle41a6ccd/14.0/mac/14.0">Apple's macOS Sonoma instructions</a>.</p>
+<p>Set the display timeout separately under <strong>Lock Screen</strong>. You can leave <strong>Wake for network access</strong> alone for a local export. That option lets a sleeping Mac wake to respond to certain network requests.</p>
+<h2 id="can-you-lock-the-mac-while-it-works">Can you lock the Mac while it works?</h2>
+<p>Yes. Choose <strong>Apple menu &gt; Lock Screen</strong> before walking away. <a href="https://support.apple.com/guide/mac-help/mchl8e8b6a34/mac">Locking your Mac</a> protects access to your session. Choosing <strong>Sleep</strong> from the same menu deliberately puts the computer to sleep, even if you've prevented automatic sleep.</p>
+<p>A password prompt on your return tells you the session locked. It can't tell you whether the Mac slept. You can keep your usual <a href="https://support.apple.com/guide/mac-help/mh11784/mac">password requirement in Lock Screen settings</a> throughout the following test.</p>
+<h2 id="check-what-happened-while-the-screen-was-dark">Check what happened while the screen was dark</h2>
+<p>Before relying on the setting overnight, try a short test. Open <strong>Terminal</strong>, paste this block and press Return. It prints the current time every ten seconds until you stop it. It makes no changes to your power settings.</p>
+<pre><code class="language-sh">while true
+do
+  date '+%H:%M:%S'
+  sleep 10
+done
+</code></pre>
+<p>Here, <code>sleep 10</code> pauses just the command loop. Wait for two time readings, lock the screen and leave the Mac alone for several minutes beyond the display timeout. Unlock it and press <strong>Control-C</strong> in Terminal.</p>
+<ul>
+<li><strong>Times continue roughly ten seconds apart.</strong> The loop kept running through the interval. If the export still stalled, check the app for an error or a prompt waiting for input.</li>
+<li><strong>Several minutes are missing.</strong> The loop paused. System sleep is one possible cause. Check that the MacBook stayed on external power, confirm the switch is on and repeat the test. A small timing variation is normal.</li>
+</ul>
+<p>For a one-off job, restore your previous settings when it finishes to save power. If you prefer a time limit tied to your last input, WakePair requests protection from automatic system sleep while either its keyboard or mouse timer has time left. Display and password settings still apply.</p>
+
+    <div class="actions"><a href="/#get">Get WakePair</a><a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/blob/main/docs/guides/mac-sleep-settings.md">Read on GitHub ↗</a></div></div><aside><b>On this page</b><a href="#set-up-a-macbook-for-a-long-task">Set up a MacBook for a long task</a><a href="#find-the-desktop-setting-on-an-imac-mac-mini-or-mac-studio">Find the desktop setting on an iMac, Mac mini or Mac Studio</a><a href="#can-you-lock-the-mac-while-it-works">Can you lock the Mac while it works?</a><a href="#check-what-happened-while-the-screen-was-dark">Check what happened while the screen was dark</a><a class="all" href="/guides/">All guides ↗</a></aside></div>
+    <section class="next"><h2>Related guides</h2><div class="grid"><a class="topic" href="/guides/caffeinate-mac/"><b>How to Keep Your Mac Awake With the caffeinate Command</b><span>Use caffeinate in Terminal to keep your Mac awake for an hour or until a job finishes. Check the sleep request and stop it without interrupting the job.</span></a><a class="topic" href="/guides/macbook-clamshell-mode/"><b>MacBook Clamshell Mode With an External Monitor</b><span>Use your MacBook with the lid closed, check USB-C monitor power and accessory approval, and diagnose a black screen or missing second display.</span></a><a class="topic" href="/guides/wakepair-mac/"><b>How to use WakePair on Mac</b><span>Install the universal Mac app, set keyboard and mouse idle limits in the menu bar, and check a compatible Bluetooth accessory’s battery.</span></a></div></section></div></main><footer>
+    <div class="wrap">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="32" height="32" alt="">WakePair</a>
+      <a href="/#get">Downloads</a><a href="/guides/">Guides</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/issues">Report an issue</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+    </div>
+  </footer>
+</body></html>

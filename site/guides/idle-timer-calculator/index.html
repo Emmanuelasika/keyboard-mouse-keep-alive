@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard and mouse idle timer calculator | WakePair</title>
+<meta name="description" content="Calculate when two idle timers expire and how a new keypress or movement changes the time your computer can return to normal sleep settings.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wakepair.pages.dev/guides/idle-timer-calculator/"><link rel="icon" href="/icon.svg">
+<meta property="og:url" content="https://wakepair.pages.dev/guides/idle-timer-calculator/"><meta property="og:type" content="article">
+<meta property="og:title" content="Keyboard and mouse idle timer calculator"><meta property="og:site_name" content="WakePair">
+<meta property="og:description" content="Calculate when two idle timers expire and how a new keypress or movement changes the time your computer can return to normal sleep settings."><meta property="og:image" content="https://wakepair.pages.dev/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/guides/library.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "name": "Keyboard and mouse idle timer calculator", "url": "https://wakepair.pages.dev/guides/idle-timer-calculator/", "description": "Calculate when two idle timers expire and how a new keypress or movement changes the time your computer can return to normal sleep settings.", "image": "https://wakepair.pages.dev/social.png", "inLanguage": "en", "headline": "Keyboard and mouse idle timer calculator", "author": {"@type": "Organization", "name": "WakePair", "url": "https://wakepair.pages.dev/"}, "mainEntityOfPage": "https://wakepair.pages.dev/guides/idle-timer-calculator/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WakePair", "item": "https://wakepair.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://wakepair.pages.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "Keyboard and mouse idle timer calculator", "item": "https://wakepair.pages.dev/guides/idle-timer-calculator/"}]}]}</script><script defer src="/guides/library.js"></script>
+</head><body id="top" class="library"><a class="skip" href="#content">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="34" height="34" alt="">WakePair</a>
+      <a class="desktop" href="/#timers">How it works</a>
+      <a class="desktop" href="/#devices">Compatibility</a>
+      <a href="/guides/">Guides</a>
+      <a class="desktop" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+      <a href="/#get" class="nav-cta">Download</a>
+    </nav>
+  </header>
+
+  <main id="content"><div class="wrap"><div class="bread"><a href="/guides/">Guides</a> / Everyday tasks</div>
+    <div class="reader"><div class="copy"><h1>Keyboard and mouse idle timer calculator</h1><div class="lead"><p>For each enabled timer, count the time since you started it or last used that input, whichever happened more recently. Subtract that time from the limit. Count an expired or stopped timer as zero. The longer remaining time tells you when WakePair will release its sleep request if you leave both devices untouched.</p></div><form class="calc" id="calc">
+<h2>Try your own times</h2><p>Enter hours, minutes and seconds. Use 00:00:00 for a stopped timer.</p>
+<div class="times"><span></span><b>Idle limit</b><b>Time idle</b><strong>Keyboard</strong><input aria-label="Keyboard idle limit" value="05:00:00" maxlength="8" autocomplete="off"><input aria-label="Keyboard time idle" value="04:50:00" maxlength="8" autocomplete="off"><strong>Mouse</strong><input aria-label="Mouse idle limit" value="00:20:00" maxlength="8" autocomplete="off"><input aria-label="Mouse time idle" value="00:03:00" maxlength="8" autocomplete="off"></div><output aria-live="polite">17 minutes remaining</output><button type="reset">Reset example</button></form>
+
+<h2 id="try-a-five-hour-keyboard-limit">Try a five-hour keyboard limit</h2>
+<p>Suppose you set a keyboard limit of <strong>05:00:00</strong> and a mouse limit of <strong>00:20:00</strong>. You last typed four hours and fifty minutes ago and moved the pointer three minutes ago.</p>
+<div aria-label="Scrollable data table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Limit</th>
+<th>Time idle</th>
+<th>Remaining</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyboard</td>
+<td>05:00:00</td>
+<td>04:50:00</td>
+<td>00:10:00</td>
+</tr>
+<tr>
+<td>Mouse</td>
+<td>00:20:00</td>
+<td>00:03:00</td>
+<td>00:17:00</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you leave the desk now, the mouse timer will run seven minutes longer than the keyboard timer. The request ends in <strong>17 minutes</strong>. You can try different limits in the calculator above.</p>
+<h2 id="what-if-i-come-back-early">What if I come back early?</h2>
+<p>If you return after eight minutes and type, the keyboard timer starts again at five hours. The mouse still has nine minutes left. If you only move the mouse instead, its countdown restarts at twenty minutes and the keyboard has two minutes left.</p>
+<p>A timer that has reached zero can restart on new input while it is enabled. A stopped timer stays off. To model a stopped timer in the calculator, set its limit to zero. In the actual app, use <strong>Stop</strong>.</p>
+<h2 id="convert-minutes-to-hours-minutes-and-seconds">Convert minutes to hours, minutes and seconds</h2>
+<div aria-label="Scrollable data table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Desired duration</th>
+<th>Enter in WakePair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90 seconds</td>
+<td>00:01:30</td>
+</tr>
+<tr>
+<td>15 minutes</td>
+<td>00:15:00</td>
+</tr>
+<tr>
+<td>45 minutes</td>
+<td>00:45:00</td>
+</tr>
+<tr>
+<td>90 minutes</td>
+<td>01:30:00</td>
+</tr>
+<tr>
+<td>150 minutes</td>
+<td>02:30:00</td>
+</tr>
+<tr>
+<td>300 minutes</td>
+<td>05:00:00</td>
+</tr>
+<tr>
+<td>8 hours</td>
+<td>08:00:00</td>
+</tr>
+</tbody>
+</table></div>
+<p>These figures predict when WakePair releases its request if no more inputs arrive. Your actual sleep time can differ because of other apps, operating system settings or a manual sleep command. A keyboard’s own firmware may put it to sleep much sooner. Its internal timer is outside this calculation.</p>
+
+    <div class="actions"><a href="/#get">Get WakePair</a><a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/blob/main/docs/guides/idle-timer-calculator.md">Read on GitHub ↗</a></div></div><aside><b>On this page</b><a href="#try-a-five-hour-keyboard-limit">Try a five-hour keyboard limit</a><a href="#what-if-i-come-back-early">What if I come back early?</a><a href="#convert-minutes-to-hours-minutes-and-seconds">Convert minutes to hours, minutes and seconds</a><a class="all" href="/guides/">All guides ↗</a></aside></div>
+    <section class="next"><h2>Related guides</h2><div class="grid"><a class="topic" href="/guides/wakepair-windows/"><b>Set up WakePair on Windows 11</b><span>Install the portable Windows tray app, choose a keyboard or mouse, set independent timers and check the first input after a break.</span></a><a class="topic" href="/guides/wakepair-mac/"><b>How to use WakePair on Mac</b><span>Install the universal Mac app, set keyboard and mouse idle limits in the menu bar, and check a compatible Bluetooth accessory’s battery.</span></a><a class="topic" href="/guides/keep-downloads-running/"><b>Keep Downloads Running Overnight With the Screen Off</b><span>Set up Windows 11 or a Mac for overnight downloads, estimate the time needed, test progress with the screen off and verify the finished files.</span></a></div></section></div></main><footer>
+    <div class="wrap">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="32" height="32" alt="">WakePair</a>
+      <a href="/#get">Downloads</a><a href="/guides/">Guides</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/issues">Report an issue</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+    </div>
+  </footer>
+</body></html>

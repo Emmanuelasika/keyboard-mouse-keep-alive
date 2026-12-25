@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireless mouse stops responding after sitting idle | WakePair</title>
+<meta name="description" content="Test a missed first click or delayed movement after a pause, then check sleep settings and wake actions for Razer, Corsair and Dell mice.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://wakepair.pages.dev/guides/wireless-mouse-sleep-delay/"><link rel="icon" href="/icon.svg">
+<meta property="og:url" content="https://wakepair.pages.dev/guides/wireless-mouse-sleep-delay/"><meta property="og:type" content="article">
+<meta property="og:title" content="Wireless mouse stops responding after sitting idle"><meta property="og:site_name" content="WakePair">
+<meta property="og:description" content="Test a missed first click or delayed movement after a pause, then check sleep settings and wake actions for Razer, Corsair and Dell mice."><meta property="og:image" content="https://wakepair.pages.dev/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/guides/library.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "name": "Wireless mouse stops responding after sitting idle", "url": "https://wakepair.pages.dev/guides/wireless-mouse-sleep-delay/", "description": "Test a missed first click or delayed movement after a pause, then check sleep settings and wake actions for Razer, Corsair and Dell mice.", "image": "https://wakepair.pages.dev/social.png", "inLanguage": "en", "headline": "Why your wireless mouse misses the first move or click after sitting idle", "author": {"@type": "Organization", "name": "WakePair", "url": "https://wakepair.pages.dev/"}, "mainEntityOfPage": "https://wakepair.pages.dev/guides/wireless-mouse-sleep-delay/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WakePair", "item": "https://wakepair.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://wakepair.pages.dev/guides/"}, {"@type": "ListItem", "position": 3, "name": "Wireless mouse stops responding after sitting idle", "item": "https://wakepair.pages.dev/guides/wireless-mouse-sleep-delay/"}]}]}</script><script defer src="/guides/library.js"></script>
+</head><body id="top" class="library"><a class="skip" href="#content">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="34" height="34" alt="">WakePair</a>
+      <a class="desktop" href="/#timers">How it works</a>
+      <a class="desktop" href="/#devices">Compatibility</a>
+      <a href="/guides/">Guides</a>
+      <a class="desktop" href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+      <a href="/#get" class="nav-cta">Download</a>
+    </nav>
+  </header>
+
+  <main id="content"><div class="wrap"><div class="bread"><a href="/guides/">Guides</a> / Keyboard and mouse problems</div>
+    <div class="reader"><div class="copy"><h1>Why your wireless mouse misses the first move or click after sitting idle</h1><div class="lead"><p>If your wireless mouse stops responding after a pause, keep the computer awake and test the first movement and first click separately. If the delay starts after a predictable interval, look for a sleep timer in the mouse maker’s software. Increasing that timer may help, at the cost of some battery life.</p></div>
+
+<h2 id="test-the-first-input-without-waking-the-mouse-early">Test the first input without waking the mouse early</h2>
+<p>Use a charged mouse or a fresh battery. Pick a pause long enough to reproduce the problem while the screen stays on and the computer stays awake. Time it with a phone. Keep the mouse on the same surface throughout.</p>
+<ol>
+<li><strong>Check movement.</strong> Put the pointer in the middle of the screen and take your hand off the mouse. After the pause, slide it a short distance once and stop. Watch for a few seconds. Did the pointer move immediately, catch up late or stay still until you moved again?</li>
+<li><strong>Check a click.</strong> Open a text editor and type a few words. Park the pointer over a word, then select all the text with Ctrl+A on Windows or Command+A on Mac. Click once without moving the mouse. Confirm that this clears the selection.</li>
+<li><strong>Repeat the click after a pause.</strong> Select the text again using the keyboard. Leave the editor active and wait the same interval. Click once in place. If the highlight stays, wait a few seconds before clicking again. Moving the mouse to aim first would spoil the test.</li>
+</ol>
+<p>Try both tests again with a shorter pause. For example, if the problem appears after five minutes, compare four minutes with six. A repeatable difference gives you a useful interval to test after changing a setting.</p>
+<h2 id="where-to-find-the-mouse-sleep-timer">Where to find the mouse sleep timer</h2>
+<p>Check the model number underneath the mouse. Search its manual for <em>sleep</em>, <em>inactivity</em> and <em>power saving</em>. Even mice from the same brand can have different controls.</p>
+<ul>
+<li><strong>Razer Viper V3 Pro SE.</strong> In Synapse, select the mouse and open <strong>Power</strong>. The <a href="https://dl.razerzone.com/master-guides/RazerSynapse4/VIPERV3PROSE-00000222-en.pdf#page=20">Razer master guide</a> shows a <strong>Wireless Power Saving</strong> slider ranging from 1 to 15 minutes. The separate <strong>Low Power Mode</strong> percentage sets a battery threshold. If your timer is at five minutes, try ten and repeat the six-minute test.</li>
+<li><strong>Corsair KATAR PRO WIRELESS.</strong> In iCUE 5.14 or newer, select the mouse and open the <strong>Device Settings</strong> gear. Check <strong>Power Saving Mode</strong>. <a href="https://help.corsair.com/hc/en-us/articles/360050645731-How-to-Enable-power-saving-mode-on-your-KATAR-PRO-WIRELESS-gaming-mouse">Corsair’s instructions</a> explain that this mode sets a ten-second sleep timer and kicks in automatically below 15% battery. If the DPI light pulses red, try a fresh battery before changing settings.</li>
+<li><strong>Dell WM514 with Dell Universal Receiver.</strong> The <a href="https://dl.dell.com/manuals/all-products/esuprt_electronics/esuprt_mice_keyboards/dell-wir-lasr-mouse-wm514_User%27s%20Guide_en-us.pdf#page=11">Dell user’s guide</a> lists several stages. Scrolling can wake it after five seconds of inactivity. After five minutes, use movement or a click. After four hours idle, press the power button. This explains why the same gesture can work during a short break and fail overnight.</li>
+</ul>
+<h2 id="what-if-changing-the-timer-makes-no-difference">What if changing the timer makes no difference?</h2>
+<p>If the mouse supports Bluetooth and a USB receiver, repeat the same pause on each connection. If only the receiver has trouble, plug it directly into the computer and test again. <a href="https://support.steelseries.com/hc/en-us/articles/50669875427213-My-Wireless-Mouse-Disconnects-When-My-Computer-Goes-to-Sleep">SteelSeries recommends</a> bypassing a hub or dock and moving the receiver closer.</p>
+<p>If the problem happens only after the computer sleeps, focus on how the connection resumes. To check this, you can run a WakePair timer longer than your test interval with pointer nudging and Bluetooth battery checks off. WakePair requests that the computer stay awake. The display can still turn off, and the mouse keeps its own sleep settings.</p>
+
+    <div class="actions"><a href="/#get">Get WakePair</a><a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/blob/main/docs/guides/wireless-mouse-sleep-delay.md">Read on GitHub ↗</a></div></div><aside><b>On this page</b><a href="#test-the-first-input-without-waking-the-mouse-early">Test the first input without waking the mouse early</a><a href="#where-to-find-the-mouse-sleep-timer">Where to find the mouse sleep timer</a><a href="#what-if-changing-the-timer-makes-no-difference">What if changing the timer makes no difference?</a><a class="all" href="/guides/">All guides ↗</a></aside></div>
+    <section class="next"><h2>Related guides</h2><div class="grid"><a class="topic" href="/guides/bluetooth-keyboard-first-keystroke/"><b>Bluetooth Keyboard Missing the First Keystroke After Idle?</b><span>Use a two-letter test to spot a lost first key, a delayed response or a disconnect after idle. Compare Bluetooth with your keyboard’s USB receiver.</span></a><a class="topic" href="/guides/razer-mouse-sleep-settings/"><b>How to Change Razer Mouse Sleep Settings in Synapse</b><span>Find the sleep timer on a Razer Cobra, Viper or Basilisk, compare it with Low Power Mode and test whether idle sleep delays your first movement.</span></a><a class="topic" href="/guides/usb-3-wireless-interference/"><b>USB 3.0 Interference Causing Wireless Mouse or Keyboard Lag</b><span>Mouse stuttering or keyboard dropping letters when you plug in a USB 3.0 drive or hub? Test receiver placement and find a spot that works.</span></a></div></section></div></main><footer>
+    <div class="wrap">
+      <a class="brand" href="/#top"><img src="/icon.svg" width="32" height="32" alt="">WakePair</a>
+      <a href="/#get">Downloads</a><a href="/guides/">Guides</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive/issues">Report an issue</a>
+      <a href="https://github.com/Emmanuelasika/keyboard-mouse-keep-alive">GitHub ↗</a>
+    </div>
+  </footer>
+</body></html>
