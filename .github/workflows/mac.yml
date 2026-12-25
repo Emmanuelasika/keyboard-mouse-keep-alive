@@ -1,0 +1,26 @@
+name: Build Mac app
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mac/**'
+      - '.github/workflows/mac.yml'
+      - 'docs/icon.png'
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash mac/build.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: WakePair-macOS
+          path: |
+            mac/dist/WakePair.dmg
+            mac/dist/WakePair-macOS.png
+          if-no-files-found: error
