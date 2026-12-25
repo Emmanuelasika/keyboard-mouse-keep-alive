@@ -1,14 +1,66 @@
 import SwiftUI
+import AppKit
 
-private let sea = Color(red: 0.02, green: 0.53, blue: 0.49)
-private let ocean = Color(red: 0.18, green: 0.41, blue: 0.81)
+private struct GlassPanel: ViewModifier {
+    @Environment(\.colorScheme) var scheme
+    private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: 22, style: .continuous) }
+
+    @ViewBuilder func surface(_ content: Content) -> some View {
+        #if HAS_LIQUID_GLASS
+        if #available(macOS 26.0, *) {
+            content.glassEffect(.regular, in: shape)
+        } else {
+            content.background(.ultraThinMaterial, in: shape)
+        }
+        #else
+        content.background(.ultraThinMaterial, in: shape)
+        #endif
+    }
+
+    func body(content: Content) -> some View {
+        let edge = LinearGradient(
+            colors: [.white.opacity(scheme == .dark ? 0.4 : 0.96), .white.opacity(0.06),
+                     .black.opacity(0.10), .white.opacity(0.56)],
+            startPoint: .topLeading, endPoint: .bottomTrailing)
+        return surface(content)
+            .overlay(shape.strokeBorder(edge, lineWidth: 1).allowsHitTesting(false))
+            .shadow(color: .black.opacity(0.07), radius: 8, y: 4)
+    }
+}
+
+private extension View {
+    @ViewBuilder func glassAction() -> some View {
+        #if HAS_LIQUID_GLASS
+        if #available(macOS 26.0, *) {
+            self.buttonStyle(.glass)
+        } else {
+            self.buttonStyle(.bordered)
+        }
+        #else
+        self.buttonStyle(.bordered)
+        #endif
+    }
+}
+
+private struct Alloy: View {
+    @Environment(\.colorScheme) var appearance
+
+    var body: some View {
+        let tones: [Double] = appearance == .dark
+            ? [0.26, 0.12, 0.20, 0.075, 0.14]
+            : [0.83, 0.98, 0.81, 0.94, 0.76]
+        LinearGradient(colors: tones.map { Color(white: $0) },
+                       startPoint: .topLeading, endPoint: .bottomTrailing)
+            .ignoresSafeArea()
+    }
+}
 
 private struct TimeField: View {
     @Binding var text: String
     let unit: String
     let label: String
     var body: some View {
-        HStack(spacing: 2) {
+        HStack(spacing: 3) {
             TextField("00", text: $text)
                 .textFieldStyle(.plain)
                 .font(.system(size: 17, weight: .medium, design: .rounded).monospacedDigit())
@@ -17,15 +69,17 @@ private struct TimeField: View {
                 .accessibilityLabel(label)
             Text(unit).font(.callout).foregroundStyle(.secondary)
         }
-        .padding(.horizontal, 7).frame(height: 32)
-        .background(Color.primary.opacity(0.055), in: RoundedRectangle(cornerRadius: 8))
+        .padding(.horizontal, 9).frame(height: 34)
+        .background(Color.primary.opacity(0.064), in: RoundedRectangle(cornerRadius: 11))
+        .overlay(RoundedRectangle(cornerRadius: 11).strokeBorder(
+            LinearGradient(colors: [.black.opacity(0.12), .white.opacity(0.24)],
+                           startPoint: .top, endPoint: .bottom)).allowsHitTesting(false))
     }
 }
 
 private struct ChannelCard: View {
     @ObservedObject var channel: Channel
     @ObservedObject var radio: Radio
-    let color: Color
     let refresh: () -> Void
 
     private var countdown: String {
@@ -42,22 +96,28 @@ private struct ChannelCard: View {
         VStack(spacing: 14) {
             HStack(spacing: 12) {
                 Image(systemName: channel.icon)
-                    .font(.system(size: 18, weight: .medium))
+                    .font(.system(size: 19, weight: .medium))
                     .foregroundStyle(.white)
-                    .frame(width: 37, height: 37)
-                    .background(color.gradient, in: RoundedRectangle(cornerRadius: 10))
+                    .frame(width: 40, height: 40)
+                    .background(LinearGradient(colors: [Color(white: 0.38), Color(white: 0.09)],
+                                               startPoint: .topLeading, endPoint: .bottomTrailing),
+                                in: RoundedRectangle(cornerRadius: 12))
+                    .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.white.opacity(0.32)))
+                    .shadow(color: .black.opacity(0.15), radius: 1.5, y: 1.5)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(channel.title).font(.system(size: 16, weight: .semibold))
                     Text(state).font(.callout).monospacedDigit().foregroundStyle(.secondary)
                 }
                 Spacer()
-                Button(channel.enabled ? "Stop" : "Start") {
+                Button {
                     channel.toggle()
                     refresh()
+                } label: {
+                    Text(channel.enabled ? "Stop" : "Start")
+                        .font(.system(size: 14, weight: .medium))
+                        .frame(minWidth: 48)
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .tint(channel.enabled ? Color.secondary : color)
+                .glassAction().controlSize(.large)
                 .disabled(channel.limit == nil && !channel.enabled)
                 .accessibilityLabel(channel.enabled ? "Stop \(channel.title)" : "Start \(channel.title)")
             }
@@ -70,7 +130,7 @@ private struct ChannelCard: View {
                 Spacer()
                 if channel.enabled && channel.remaining > 0 {
                     ProgressView(value: Double(channel.remaining), total: Double(channel.limit ?? 1))
-                        .frame(width: 115).tint(color)
+                        .frame(width: 115).tint(Color.primary)
                         .accessibilityLabel("Time left")
                 } else {
                     Text("Hours, min, sec").font(.caption).foregroundStyle(.secondary)
@@ -95,9 +155,8 @@ private struct ChannelCard: View {
                 }
             }
         }
-        .padding(17)
-        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 17))
-        .overlay(RoundedRectangle(cornerRadius: 17).strokeBorder(Color.primary.opacity(0.08)))
+        .padding(18)
+        .modifier(GlassPanel())
     }
 }
 
@@ -108,35 +167,50 @@ struct Dashboard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 13) {
-            HStack {
-                Text("WakePair").font(.system(size: 27, weight: .bold, design: .rounded))
+            HStack(spacing: 10) {
+                if let path = Bundle.main.path(forResource: "WakePair", ofType: "icns"),
+                   let mark = NSImage(contentsOfFile: path) {
+                    Image(nsImage: mark).resizable().frame(width: 42, height: 42)
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("WakePair").font(.system(size: 25, weight: .bold))
+                    Text("Keyboard & Mouse Keep Alive").font(.callout).foregroundStyle(.secondary)
+                }
                 Spacer()
                 Label(session.holding ? "Mac awake" : "Ready", systemImage: session.holding ? "sun.max.fill" : "moon")
                     .font(.callout.weight(.medium))
-                    .foregroundStyle(session.holding ? (appearance == .dark ? Color.mint : sea) : Color.secondary)
+                    .padding(.horizontal, 11).padding(.vertical, 7)
+                    .background(.thinMaterial, in: Capsule())
             }
-            Text("Each input type resets its own timer, including built-in devices.")
-                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            ChannelCard(channel: session.keyboard, radio: radio, color: ocean, refresh: session.tick)
-            ChannelCard(channel: session.mouse, radio: radio, color: sea, refresh: session.tick)
+            .padding(.bottom, 3)
+            ChannelCard(channel: session.keyboard, radio: radio, refresh: session.tick)
+            ChannelCard(channel: session.mouse, radio: radio, refresh: session.tick)
             VStack(alignment: .leading, spacing: 6) {
-                Toggle("Nudge the pointer while the mouse timer runs", isOn: $session.nudge)
-                    .toggleStyle(.switch).controlSize(.small).tint(sea)
-                Text("Moves the pointer one point and back every 30 seconds when idle.")
-                    .foregroundStyle(.secondary).font(.caption)
-                Divider().padding(.vertical, 3)
+                HStack {
+                    Text("Nudge the pointer").font(.body.weight(.medium))
+                    Spacer()
+                    Toggle("Nudge the pointer", isOn: $session.nudge)
+                        .labelsHidden().toggleStyle(.switch).controlSize(.small)
+                }
+                Text("Moves one point and back every 30s during the mouse timer.")
+                    .foregroundStyle(.secondary).font(.callout)
+                Divider().padding(.vertical, 4)
                 HStack(spacing: 12) {
                     Text(radio.message).foregroundStyle(.secondary).font(.callout)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer()
-                    Button("Find devices") { radio.refresh() }
+                    Button("Find devices") { radio.refresh() }.glassAction()
                 }
-            }.padding(.horizontal, 3)
+            }
+            .padding(.horizontal, 18).padding(.vertical, 14)
+            .modifier(GlassPanel())
             Text("Timers prevent Mac idle sleep. Accessories may still sleep.")
                 .font(.caption).foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity)
         }
-        .padding(.horizontal, 23).padding(.bottom, 20).padding(.top, 29)
-        .frame(width: 462)
-        .background(Color(nsColor: .windowBackgroundColor))
+        .padding(.horizontal, 21).padding(.bottom, 16).padding(.top, 32)
+        .frame(width: 466)
+        .tint(Color(white: appearance == .dark ? 0.74 : 0.24))
+        .background(Alloy())
     }
 }
